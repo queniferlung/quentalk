@@ -66,7 +66,7 @@ export default function BrandRates() {
         </div>
         <dl className="rates-rows">
           <dt>You get</dt>
-          <dd>3 trial Reels to test 3 hooks, then scale the winner</dd>
+          <dd>3 trial Reels to test 3 hooks, then post the winner on my feed to followers</dd>
           <dt>Saves</dt>
           <dd>$400 on buying three separately ($1,350)</dd>
         </dl>
