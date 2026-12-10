@@ -14,12 +14,8 @@ const bonusOf = (views: number) => (Math.max(0, views - INCLUDED) / 10_000) * PE
 const totalOf = (base: number, views: number) => Math.min(CAP, base + bonusOf(views))
 const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US')
 
-const EXAMPLES = [
-  { text: '25,000 views — Partnership', total: '$750' },
-  { text: '50,000 views', total: '$875' },
-  { text: '100,000 views', total: '$1,125' },
-  { text: '250,000 views', total: '$1,875' },
-]
+/** Example view counts: clicking one puts it in the calculator; their prices follow the chosen tier */
+const EXAMPLES = [25_000, 50_000, 100_000, 250_000]
 
 export default function ReelEstimate() {
   const [base, setBase] = useState(750)
@@ -36,8 +32,7 @@ export default function ReelEstimate() {
   return (
     <div className="bonus">
       <div className="bonus-head">
-        <h2>Estimate a Reel</h2>
-        <p>*Partnership, Trial, A/B test (top video)</p>
+        <h2>Reel Price Calculator</h2>
       </div>
       <div className="bonus-two">
         <div className="bonus-panel bonus-calc">
@@ -74,11 +69,11 @@ export default function ReelEstimate() {
           <h4>Base covers up to 25,000 views</h4>
           <p>Then +$50 for every additional 10,000 views, pro-rated, counted 30 days after posting. Total capped at $2,500 per Reel.</p>
           <div className="bonus-examples">
-            {EXAMPLES.map((ex) => (
-              <div key={ex.text}>
-                <span>{ex.text}</span>
-                <strong>{ex.total}</strong>
-              </div>
+            {EXAMPLES.map((v) => (
+              <button key={v} type="button" aria-pressed={n === v} onClick={() => setViews(String(v))}>
+                <span>{v.toLocaleString('en-US')} views</span>
+                <strong>{money(totalOf(base, v))}</strong>
+              </button>
             ))}
           </div>
         </div>

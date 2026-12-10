@@ -432,8 +432,13 @@ html.section-swap body { touch-action: pinch-zoom; }
 .bonus-panel h4 { margin: 0 0 6px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 .bonus-panel p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #5a5a5e; }
 .bonus-examples { margin-top: 18px; }
-.bonus-examples div { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 0; font-size: 14.5px; border-top: 1px solid #dddde0; }
-.bonus-examples div:first-child { padding-top: 4px; border-top: 0; }
+.bonus-examples button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; margin: 0; padding: 11px 10px; font: inherit; font-size: 14.5px; color: inherit; text-align: left; cursor: pointer; background: none; border: 0; border-top: 1px solid #dddde0; border-radius: 0; transition: background 0.2s; }
+.bonus-examples button:first-child { border-top: 0; }
+.bonus-examples button:hover { background: #f7f7f5; }
+.bonus-examples button[aria-pressed='true'] { color: #fff; background: #111; border-radius: 10px; }
+.bonus-examples button[aria-pressed='true'] span { color: #c7c7cc; }
+.bonus-examples button[aria-pressed='true'] + button { border-top-color: transparent; }
+.bonus-examples button:focus-visible { outline: 2px solid #111; outline-offset: 1px; }
 .bonus-examples span { color: #5a5a5e; }
 .bonus-examples strong { font-weight: 700; white-space: nowrap; }
 .bonus-calc > p:first-of-type { margin-bottom: 16px; }
@@ -453,7 +458,7 @@ html.section-swap body { touch-action: pinch-zoom; }
   .bonus-panel h4 { font-size: 14.5px; }
   .bonus-panel p { font-size: 12.5px; line-height: 1.45; }
   .bonus-examples { margin-top: 10px; }
-  .bonus-examples div { padding: 7px 0; font-size: 12.5px; }
+  .bonus-examples button { padding: 7px 8px; font-size: 12.5px; }
   .bonus-calc > p:first-of-type { margin-bottom: 10px; }
   .bonus-calc label { margin-bottom: 5px; font-size: 10.5px; }
   .bonus-calc select, .bonus-calc input { padding: 8px 10px; margin-bottom: 8px; font-size: 16px; }
