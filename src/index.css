@@ -537,3 +537,8 @@ button.rates-card:focus-visible { outline: 2px solid #111; outline-offset: 3px; 
 .bonus-calc input:disabled { color: #aaa; }
 .bonus-examples button:disabled { cursor: default; opacity: 0.45; }
 .bonus-examples button:disabled:hover { background: none; }
+/* Export PDF under the byline on the first section */
+.export-inline { padding: 8px 16px; font-family: var(--font-sans); font-size: 14px; color: #111; cursor: pointer; background: #fff; border: 1px solid #dddde0; border-radius: 999px; transition: border-color 0.2s; }
+.export-inline:hover { border-color: #111; }
+.export-inline:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+@media (max-width: 900px) { .export-inline { padding: 6px 12px; font-size: 12px; } }

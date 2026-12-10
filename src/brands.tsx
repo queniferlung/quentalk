@@ -118,6 +118,12 @@ function Brands() {
             >
               By @queniferlung
             </a>
+            {/* the same export as the corner button on the later sections */}
+            <div className="mt-[22px]">
+              <button type="button" className="export-inline" onClick={() => setPrinting(true)}>
+                Export PDF
+              </button>
+            </div>
           </div>
           <ReelCarousel />
         </section>
