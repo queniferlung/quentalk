@@ -37,7 +37,7 @@ export default function ReelEstimate() {
     <div className="bonus">
       <div className="bonus-head">
         <h2>How the view bonus works</h2>
-        <p>*Partnership &amp; Trial only</p>
+        <p>*Partnership, Trial &amp; A/B test (top video)</p>
       </div>
       <div className="bonus-two">
         <div className="bonus-panel bonus-calc">
@@ -47,6 +47,7 @@ export default function ReelEstimate() {
           <select id="est-tier" value={base} onChange={(e) => setBase(Number(e.target.value))}>
             <option value={750}>Brand partnership — $750 base</option>
             <option value={600}>Trial Reel — $600 base</option>
+            <option value={950}>A/B test — $950 base (top video)</option>
           </select>
           <label htmlFor="est-views">Views at 30 days</label>
           <input

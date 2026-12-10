@@ -476,7 +476,7 @@ html.section-swap body { touch-action: pinch-zoom; }
 /* Export PDF button, top right from section 2 onwards */
 .export-btn {
   position: fixed;
-  top: 22px;
+  top: 40px;
   right: 28px;
   z-index: 50;
   padding: 8px 16px;
@@ -494,7 +494,7 @@ html.section-swap body { touch-action: pinch-zoom; }
 .export-btn.is-on { opacity: 1; pointer-events: auto; transition: opacity 1s ease 0.35s, border-color 0.2s; }
 .export-btn:hover { border-color: #111; }
 .export-btn:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
-@media (max-width: 900px) { .export-btn { top: 14px; right: 16px; padding: 6px 12px; font-size: 12px; } }
+@media (max-width: 900px) { .export-btn { top: 24px; right: 16px; padding: 6px 12px; font-size: 12px; } }
 .aud-print-title { display: none; }
 
 /* The PDF: section 2 onwards, one after another on landscape pages, no motion or screen-only parts */
