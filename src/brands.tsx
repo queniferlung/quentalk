@@ -1,33 +1,61 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import AccountAnalytics from './components/AccountAnalytics'
 import Backdrop from './components/Backdrop'
 import ReelCarousel from './components/ReelCarousel'
+import { useSectionSwap } from './useSectionSwap'
 
-/** quenifer.com/brands: the heading on the left, the QuenTalk reels carousel on the right. */
+const SECTIONS = 2
+
+/** Classes for one full-screen section: only the current one is visible and clickable. */
+const section = (on: boolean) =>
+  `swap-section grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-8 px-[6vw] max-[900px]:grid-cols-1 max-[900px]:content-center max-[900px]:gap-10 max-[900px]:py-16 ${
+    on ? 'is-on' : ''
+  }`
+
+/** quenifer.com/brands: one section at a time; a small scroll, swipe or arrow key moves between them. */
 function Brands() {
+  const at = useSectionSwap(SECTIONS)
   return (
     <>
       <Backdrop />
-      <main className="grid min-h-svh grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-8 overflow-x-clip px-[6vw] max-[900px]:grid-cols-1 max-[900px]:content-center max-[900px]:gap-10 max-[900px]:py-16">
-        {/* Heading and byline sit a little above the carousel's middle */}
-        <div className="relative -top-[40px] max-[900px]:top-0 max-[900px]:text-center">
-          <h1 className="font-serif text-[clamp(3rem,6.2vw,6.5rem)] leading-[1.02] font-normal tracking-[-0.015em] text-black max-[900px]:text-center">
-            Brand Partnerships
-            <br />
-            &amp; UGC
-          </h1>
-          <a
-            href="https://www.instagram.com/queniferlung/"
-            target="_blank"
-            rel="noopener"
-            className="mt-[30px] inline-block font-sans text-[17px] leading-none text-[#555] underline-offset-4 hover:text-black hover:underline"
-          >
-            By @queniferlung
-          </a>
-        </div>
-        <ReelCarousel />
+      <main>
+        {/* 1. Heading on the left, the QuenTalk reels carousel on the right */}
+        <section className={section(at === 0)} aria-hidden={at !== 0} inert={at !== 0}>
+          {/* Heading and byline sit a little above the carousel's middle */}
+          <div className="relative -top-[40px] max-[900px]:top-0 max-[900px]:text-center">
+            <h1 className="font-serif text-[clamp(3rem,6.2vw,6.5rem)] leading-[1.02] font-normal tracking-[-0.015em] text-black max-[900px]:text-center">
+              Brand Partnerships
+              <br />
+              &amp; UGC
+            </h1>
+            <a
+              href="https://www.instagram.com/queniferlung/"
+              target="_blank"
+              rel="noopener"
+              className="mt-[30px] inline-block font-sans text-[17px] leading-none text-[#555] underline-offset-4 hover:text-black hover:underline"
+            >
+              By @queniferlung
+            </a>
+          </div>
+          <ReelCarousel />
+        </section>
+
+        {/* 2. Account analytics: the Instagram stats and graph on the left (the right is empty for now) */}
+        <section className={section(at === 1)} aria-hidden={at !== 1} inert={at !== 1}>
+          <div className="min-w-0">
+            <h2 className="mb-[28px] font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[18px] max-[900px]:text-center">
+              Account Analytics
+            </h2>
+            <AccountAnalytics shown={at === 1} />
+          </div>
+        </section>
       </main>
+      {/* A small marker at the right edge shows which section you are on */}
+      <div aria-hidden className="swap-dot">
+        <span style={{ transform: `translateY(${(at / (SECTIONS - 1)) * 62}px)` }} />
+      </div>
     </>
   )
 }

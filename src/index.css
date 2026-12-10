@@ -211,3 +211,100 @@ html {
   .reel-carousel .reel-views { font-size: 18px; }
   .reel-carousel .reel-title { font-size: 13px; }
 }
+
+/* /brands: one full-screen section at a time (useSectionSwap.ts switches them); the page itself never scrolls */
+html.section-swap,
+html.section-swap body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html.section-swap body { touch-action: pinch-zoom; }
+.swap-section {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.swap-section.is-on { opacity: 1; pointer-events: auto; transition: opacity 0.55s ease 0.3s; }
+.swap-dot {
+  position: fixed;
+  top: 50%;
+  right: 10px;
+  width: 5px;
+  height: 88px;
+  margin-top: -44px;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.15);
+}
+.swap-dot span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 26px;
+  border-radius: 3px;
+  background: #111;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Account analytics: stat tiles and line chart (AccountAnalytics.tsx; same numbers as qthos.co's Instagram section) */
+.analytics { width: min(100%, 720px); container-type: inline-size; font-family: var(--font-sans); }
+.analytics-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6cqw; }
+.analytics-tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 21cqw;
+  padding: 2.6cqw 2.4cqw 2.3cqw;
+  text-align: left;
+  color: #111;
+  cursor: pointer;
+  background: rgb(255 255 255 / 0.62);
+  border: max(2px, 0.36cqw) solid transparent;
+  border-radius: 2.8cqw;
+  box-shadow: 0 10px 24px -18px rgb(0 0 0 / 0.35);
+  transition: border-color 0.15s, background 0.15s;
+}
+.analytics-tile:hover { background: rgb(255 255 255 / 0.85); }
+.analytics-tile:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.analytics-tile[aria-selected='true'] { border-color: #111; }
+.analytics-tile-label { margin-bottom: auto; font-size: max(10px, 2cqw); line-height: 1.2; color: #555; }
+.analytics-tile-value { margin-top: 1.6cqw; font-size: 4cqw; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.analytics-tile-sub { margin-top: 0.6cqw; min-height: 1.3em; font-size: max(9px, 1.75cqw); color: #555; }
+.analytics-chart {
+  position: relative;
+  margin-top: 2.4cqw;
+  padding: 3cqw 2.4cqw 1.6cqw 1.4cqw;
+  background: rgb(255 255 255 / 0.62);
+  border-radius: 2.8cqw;
+  box-shadow: 0 10px 24px -18px rgb(0 0 0 / 0.35);
+}
+.analytics-chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.analytics-chart .grid { stroke: #d9dcdf; stroke-width: 1; }
+.analytics-chart .axis-text { fill: #666; font-family: var(--font-sans); font-size: 13px; font-variant-numeric: lining-nums; }
+.analytics-chart .line { fill: none; stroke: #111; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.analytics-chart .dot { fill: #111; stroke: #f3f4f5; stroke-width: 2; }
+.analytics-chart .cross { stroke: #888; stroke-width: 1; }
+.analytics-tip {
+  position: absolute;
+  top: 0;
+  padding: 8px 12px;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  background: #111;
+  border-radius: 8px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.analytics-tip[hidden] { display: none; }
+.analytics-tip b { display: block; font-size: 16px; font-weight: 700; }
+@media (max-width: 900px) {
+  .analytics { margin: 0 auto; }
+  .analytics-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .analytics-tile { min-height: 0; padding: 12px 12px 10px; border-radius: 14px; }
+  .analytics-tile-label { font-size: 12.5px; }
+  .analytics-tile-value { margin-top: 8px; font-size: 21px; }
+  .analytics-tile-sub { font-size: 11.5px; }
+  .analytics-chart { margin-top: 10px; padding: 14px 10px 6px 4px; border-radius: 14px; }
+}
