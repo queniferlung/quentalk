@@ -31,7 +31,7 @@ export const TIERS: Tier[] = [
     base: 950,
     per: '3 Trial Reels',
     line: 'Test 3 videos with non-followers\n\nBest Reel posted on my feed after 72 hours',
-    tag: '+ view bonus (top video only)',
+    tag: '+ view bonus, top video',
     bonus: true,
     badge: 'Best deal',
     revisions: 5,
@@ -61,7 +61,7 @@ export default function BrandRates({ selected, onSelect }: { selected: Tier['id'
             <span>/ {t.per}</span>
           </span>
           {/* the A/B package's price per Reel, under its price */}
-          {t.each && <span className="rates-tag is-dark rates-each">{t.each}</span>}
+          {t.each && <span className="rates-each">{t.each}</span>}
           {t.line && <span className="rates-line">{t.line}</span>}
           <span className="rates-tags">
             <span className={`rates-tag ${t.quiet ? 'is-quiet' : ''}`}>{t.tag}</span>
