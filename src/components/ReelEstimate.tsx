@@ -18,6 +18,7 @@ const EXAMPLES = [
   { text: '25,000 views — Partnership', total: '$750' },
   { text: '50,000 views', total: '$875' },
   { text: '100,000 views', total: '$1,125' },
+  { text: '250,000 views', total: '$1,875' },
 ]
 
 export default function ReelEstimate() {
