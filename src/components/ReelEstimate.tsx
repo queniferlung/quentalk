@@ -37,7 +37,7 @@ export default function ReelEstimate() {
     <div className="bonus">
       <div className="bonus-head">
         <h2>Estimate a Reel</h2>
-        <p>*Partnership, Trial &amp; A/B test (top video)</p>
+        <p>*Partnership, Trial, A/B test (top video)</p>
       </div>
       <div className="bonus-two">
         <div className="bonus-panel bonus-calc">
