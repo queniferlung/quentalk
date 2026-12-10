@@ -31,7 +31,7 @@ export const TIERS: Tier[] = [
     base: 950,
     per: '3 Trial Reels',
     line: 'Test 3 videos with non-followers\n\nBest Reel posted on my feed after 72 hours',
-    tag: '+ view bonus, top video',
+    tag: '+ view bonus, top video only',
     bonus: true,
     badge: 'Best deal',
     revisions: 5,
