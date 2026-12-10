@@ -69,7 +69,7 @@ export default function ReelEstimate({ selected, onSelect }: { selected: Tier['i
         </div>
         <div className="bonus-panel">
           <h4>Base covers 25,000 views</h4>
-          <p>+$50 per 10,000 more, counted at 30 days. Cap $2,500.</p>
+          <p>+$50 per 10,000 more, counted 30 days after sharing to feed. Cap $2,500.</p>
           <div className="bonus-examples">
             {EXAMPLES.map((v) => (
               <button key={v} type="button" aria-pressed={tier.bonus && n === v} onClick={() => setViews(String(v))} disabled={!tier.bonus}>
