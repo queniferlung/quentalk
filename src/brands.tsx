@@ -6,6 +6,7 @@ import Audience from './components/Audience'
 import Backdrop from './components/Backdrop'
 import BrandRates from './components/BrandRates'
 import ReelCarousel from './components/ReelCarousel'
+import ReelEstimate from './components/ReelEstimate'
 import { useSectionSwap } from './useSectionSwap'
 
 /** Phones and narrow tablets: the audience insights get a section of their own, below the analytics */
@@ -28,7 +29,8 @@ const section = (on: boolean) =>
 /** quenifer.com/brands: one section at a time; a small scroll, swipe or arrow key moves between them. */
 function Brands() {
   const narrow = useNarrow()
-  const SECTIONS = narrow ? 4 : 3
+  const SECTIONS = narrow ? 5 : 4
+  const RATES = SECTIONS - 2
   const at = Math.min(useSectionSwap(SECTIONS), SECTIONS - 1)
   return (
     <>
@@ -74,13 +76,27 @@ function Brands() {
         )}
 
         {/* Brand rates: the two offers in one table, across the full width */}
-        <section className={section(at === SECTIONS - 1)} aria-hidden={at !== SECTIONS - 1} inert={at !== SECTIONS - 1}>
+        <section className={section(at === RATES)} aria-hidden={at !== RATES} inert={at !== RATES}>
           <div className="col-span-full min-w-0">
             <h2 className="mb-[34px] font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[20px] max-[900px]:text-center">
               Brand Rates
             </h2>
             <BrandRates />
           </div>
+        </section>
+
+        {/* Estimate a Reel: the view bonus terms on the left, the calculator on the right */}
+        <section className={section(at === SECTIONS - 1)} aria-hidden={at !== SECTIONS - 1} inert={at !== SECTIONS - 1}>
+          <div className="min-w-0 max-[900px]:text-center">
+            <h2 className="font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black">
+              Estimate a Reel
+            </h2>
+            <p className="mt-[26px] max-w-[30ch] font-sans text-[17px] leading-[1.45] text-[#555] max-[900px]:mx-auto max-[900px]:mt-[14px] max-[900px]:text-[13.5px]">
+              <span className="text-black">Base covers up to 25,000 views.</span> Then +$50 for every additional 10,000 views,
+              pro-rated, counted 30 days after posting. Total capped at $2,500 per Reel.
+            </p>
+          </div>
+          <ReelEstimate />
         </section>
       </main>
       {/* A small marker at the right edge shows which section you are on */}

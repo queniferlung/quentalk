@@ -21,7 +21,7 @@ export default function BrandRates() {
         <tr>
           <th scope="row">Rate</th>
           <td className="rates-price">
-            $700<span> / Reel</span>
+            $750<span> / Reel</span>
             <small>+ view bonus</small>
           </td>
           <td className="rates-price">
@@ -29,7 +29,7 @@ export default function BrandRates() {
             <small>+ view bonus</small>
           </td>
           <td className="rates-price">
-            $150–$250<span> / video</span>
+            $250<span> / video</span>
           </td>
         </tr>
         <tr>

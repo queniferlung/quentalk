@@ -408,3 +408,38 @@ html.section-swap body { touch-action: pinch-zoom; }
   .aud-pie { width: 104px; height: 104px; }
   .aud-pie + .aud-key { margin-top: 12px; font-size: 13px; }
 }
+
+/* Estimate a Reel calculator (ReelEstimate.tsx) */
+.est { width: min(100%, 520px); justify-self: end; font-family: var(--font-sans); color: #111; }
+.est-tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; background: rgb(0 0 0 / 0.06); border-radius: 12px; }
+.est-tiers button { padding: 11px 10px; font: inherit; font-size: 15px; color: #555; cursor: pointer; background: none; border: 0; border-radius: 8px; transition: background 0.15s, color 0.15s, box-shadow 0.15s; }
+.est-tiers button span { color: #888; }
+.est-tiers button[aria-checked='true'] { color: #111; background: #fff; box-shadow: 0 4px 12px -8px rgb(0 0 0 / 0.4); }
+.est-tiers button[aria-checked='true'] span { color: #555; }
+.est-tiers button:focus-visible, .est-examples button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.est-views { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 30px; }
+.est-label { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #777; }
+.est-views input { width: 10ch; padding: 0; font: inherit; font-size: 26px; font-weight: 700; text-align: right; color: #111; background: none; border: 0; border-bottom: 1px solid rgb(0 0 0 / 0.2); font-variant-numeric: tabular-nums; }
+.est-views input:focus { outline: none; border-bottom-color: #111; }
+.est-range { width: 100%; height: 22px; margin: 14px 0 0; background: none; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.est-range::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #111 var(--fill), rgb(0 0 0 / 0.12) var(--fill)); }
+.est-range::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #111 var(--fill), rgb(0 0 0 / 0.12) var(--fill)); }
+.est-range::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: #111; border: 3px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.3); -webkit-appearance: none; }
+.est-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #111; border: 3px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.3); }
+.est-result { display: flex; align-items: baseline; gap: 14px; margin-top: 26px; padding-bottom: 24px; border-bottom: 1px solid rgb(0 0 0 / 0.12); }
+.est-price { font-family: var(--font-serif); font-size: clamp(3.2rem, 5vw, 4.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.est-sub { font-size: 14px; color: #555; }
+.est-examples { margin: 10px 0 0; padding: 0; list-style: none; }
+.est-examples button { display: flex; width: 100%; justify-content: space-between; gap: 12px; padding: 9px 0; font: inherit; font-size: 15px; color: #555; text-align: left; cursor: pointer; background: none; border: 0; border-bottom: 1px solid rgb(0 0 0 / 0.07); }
+.est-examples button:hover, .est-examples button[aria-pressed='true'] { color: #111; }
+.est-examples b { font-weight: 400; color: #111; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .est { justify-self: center; }
+  .est-tiers button { font-size: 13px; padding: 9px 6px; }
+  .est-views { margin-top: 20px; }
+  .est-views input { font-size: 21px; }
+  .est-result { margin-top: 16px; padding-bottom: 14px; }
+  .est-price { font-size: 44px; }
+  .est-sub { font-size: 12.5px; }
+  .est-examples button { font-size: 13px; padding: 7px 0; }
+}
