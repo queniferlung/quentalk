@@ -50,15 +50,16 @@ function Brands() {
     if (prefersReducedMotion()) return
     const box = left.getBoundingClientRect()
     const toMiddle = `translateX(${(window.innerWidth / 2 - (box.left + box.width / 2)).toFixed(1)}px)`
-    const START = 300 // the section itself starts fading in after 0.3s
+    const START = 350 // the section itself starts fading in after 0.35s
+    const SOFT = 'cubic-bezier(0.45, 0, 0.15, 1)' // a slow start and a long, soft landing
     left.animate(
       [
-        { opacity: 0, transform: toMiddle, easing: 'ease-out' },
+        { opacity: 0, transform: toMiddle, easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)' },
         { opacity: 1, transform: toMiddle, offset: 0.3 },
-        { opacity: 1, transform: toMiddle, offset: 0.5, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' },
+        { opacity: 1, transform: toMiddle, offset: 0.45, easing: SOFT },
         { opacity: 1, transform: 'none' },
       ],
-      { duration: 2200, delay: START, fill: 'backwards' },
+      { duration: 3200, delay: START, fill: 'backwards' },
     )
     // the heading is centred over the tiles and graph while in the middle, then moves to the left edge with them
     const heading = left.querySelector('h2')
@@ -67,18 +68,18 @@ function Brands() {
       heading.animate(
         [
           { transform: centre },
-          { transform: centre, offset: 0.5, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' },
+          { transform: centre, offset: 0.45, easing: SOFT },
           { transform: 'none' },
         ],
-        { duration: 2200, delay: START, fill: 'backwards' },
+        { duration: 3200, delay: START, fill: 'backwards' },
       )
     }
     right.animate(
       [
-        { opacity: 0, transform: 'translateY(8px)' },
+        { opacity: 0, transform: 'translateY(10px)' },
         { opacity: 1, transform: 'none' },
       ],
-      { duration: 800, delay: START + 2000, easing: 'ease-out', fill: 'backwards' },
+      { duration: 1300, delay: START + 2700, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
     )
   }, [at, narrow])
   return (
