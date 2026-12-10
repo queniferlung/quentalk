@@ -1,12 +1,22 @@
-import { StrictMode } from 'react'
+import { StrictMode, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import AccountAnalytics from './components/AccountAnalytics'
+import Audience from './components/Audience'
 import Backdrop from './components/Backdrop'
 import ReelCarousel from './components/ReelCarousel'
 import { useSectionSwap } from './useSectionSwap'
 
-const SECTIONS = 2
+/** Phones and narrow tablets: the audience insights get a section of their own, below the analytics */
+const narrowQuery = window.matchMedia('(max-width: 900px)')
+const useNarrow = () =>
+  useSyncExternalStore(
+    (cb) => {
+      narrowQuery.addEventListener('change', cb)
+      return () => narrowQuery.removeEventListener('change', cb)
+    },
+    () => narrowQuery.matches,
+  )
 
 /** Classes for one full-screen section: only the current one is visible and clickable. */
 const section = (on: boolean) =>
@@ -16,7 +26,9 @@ const section = (on: boolean) =>
 
 /** quenifer.com/brands: one section at a time; a small scroll, swipe or arrow key moves between them. */
 function Brands() {
-  const at = useSectionSwap(SECTIONS)
+  const narrow = useNarrow()
+  const SECTIONS = narrow ? 3 : 2
+  const at = Math.min(useSectionSwap(SECTIONS), SECTIONS - 1)
   return (
     <>
       <Backdrop />
@@ -42,7 +54,7 @@ function Brands() {
           <ReelCarousel />
         </section>
 
-        {/* 2. Account analytics: the Instagram stats and graph on the left (the right is empty for now) */}
+        {/* 2. Account analytics: the Instagram stats and graph on the left, audience insights on the right */}
         <section className={section(at === 1)} aria-hidden={at !== 1} inert={at !== 1}>
           <div className="min-w-0">
             <h2 className="mb-[28px] font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[18px] max-[900px]:text-center">
@@ -50,7 +62,15 @@ function Brands() {
             </h2>
             <AccountAnalytics shown={at === 1} />
           </div>
+          {!narrow && <Audience />}
         </section>
+
+        {/* 3 (phones only): the audience insights */}
+        {narrow && (
+          <section className={section(at === 2)} aria-hidden={at !== 2} inert={at !== 2}>
+            <Audience />
+          </section>
+        )}
       </main>
       {/* A small marker at the right edge shows which section you are on */}
       <div aria-hidden className="swap-dot">
