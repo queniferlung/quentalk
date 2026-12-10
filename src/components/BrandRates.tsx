@@ -18,7 +18,7 @@ export const TIERS: Tier[] = [
   {
     id: 'trial',
     name: 'Trial Reel',
-    base: 600,
+    base: 580,
     per: 'Reel',
     line: 'Non-followers first\n\nPosted on my feed after 72 hours',
     tag: '+ view bonus',
