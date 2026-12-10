@@ -26,6 +26,7 @@ export default function BrandRates() {
           </td>
           <td className="rates-price">
             $450<span> / Reel</span>
+            <small>+ view bonus</small>
           </td>
           <td className="rates-price">
             $150–$250<span> / video</span>
