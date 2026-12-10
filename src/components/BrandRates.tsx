@@ -61,7 +61,7 @@ export default function BrandRates({ selected, onSelect }: { selected: Tier['id'
             <span>/ {t.per}</span>
           </span>
           {/* the A/B package's price per Reel, under its price */}
-          {t.each && <span className="rates-each">{t.each}</span>}
+          {t.each && <span className="rates-tag is-dark rates-each">{t.each}</span>}
           {t.line && <span className="rates-line">{t.line}</span>}
           <span className="rates-tags">
             <span className={`rates-tag ${t.quiet ? 'is-quiet' : ''}`}>{t.tag}</span>

@@ -471,7 +471,7 @@ html.section-swap body { touch-action: pinch-zoom; }
   .rates-badge { padding: 3px 10px; font-size: 11px; }
 }
 /* Tags at the foot of each card: the price note and the number of revisions */
-.rates-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.rates-tags { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: auto; } /* one pill per line */
 .rates-tags .rates-tag { margin-top: 0; }
 .rates-tag.is-dark { color: #fff; background: #111; border-color: #111; }
 
@@ -526,8 +526,7 @@ html.section-swap body { touch-action: pinch-zoom; }
   .bonus-two { grid-template-columns: 1fr; }
 }
 .aud-note { margin-left: 8px; letter-spacing: 0; text-transform: none; color: #999; }
-.rates-each { display: block; margin-top: 8px; font-size: 14px; color: #5a5a5e; } /* the A/B price per Trial Reel, quiet, under the price */
-.is-featured .rates-each { color: #c7c7cc; }
+.rates-each { align-self: flex-start; margin-top: 10px; } /* the A/B price per Trial Reel, in a black pill under the price */
 /* Rate cards are buttons: clicking one selects it (dark) and the Reel estimate follows */
 button.rates-card { font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, translate 0.25s ease; }
 button.rates-card:not(.is-featured):hover { translate: 0 -3px; }
