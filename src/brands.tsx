@@ -155,9 +155,6 @@ function Brands() {
               <h2 className="font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black">
                 Brand Rates
               </h2>
-              <a href="https://www.instagram.com/queniferlung/" target="_blank" rel="noopener" className="rates-handle">
-                @queniferlung
-              </a>
             </div>
             <BrandRates />
             <div className="mt-[64px] max-[900px]:mt-[40px]">

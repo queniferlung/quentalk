@@ -382,8 +382,6 @@ html.section-swap body { touch-action: pinch-zoom; }
 }
 
 /* Brand rates (BrandRates.tsx): four equal cards in one row */
-.rates-handle { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; font-family: var(--font-sans); font-size: 14px; color: #111; white-space: nowrap; text-decoration: none; background: #fff; border: 1px solid #dddde0; border-radius: 999px; }
-.rates-handle:hover { border-color: #111; }
 .rates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; font-family: var(--font-sans); color: #111; }
 .rates-card { display: flex; flex-direction: column; min-height: 300px; padding: 26px 24px 24px; background: #fff; border: 1px solid #dddde0; border-radius: 20px; }
 .rates-card.is-featured { color: #fff; background: #111; border-color: #111; }
@@ -403,7 +401,6 @@ html.section-swap body { touch-action: pinch-zoom; }
   .rates-tag { margin-top: auto; }
 }
 @media (max-width: 900px) {
-  .rates-handle { padding: 5px 10px; font-size: 12px; }
   .rates { gap: 8px; }
   .rates-card { padding: 14px 14px 14px; border-radius: 16px; }
   .rates-name { margin-bottom: 10px; font-size: 9.5px; letter-spacing: 0.1em; }
