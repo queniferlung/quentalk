@@ -528,9 +528,9 @@ html.section-swap body { touch-action: pinch-zoom; }
 .aud-note { margin-left: 8px; letter-spacing: 0; text-transform: none; color: #999; }
 .rates-each { align-self: flex-start; margin-top: 10px; } /* the A/B price per Trial Reel, in a black pill under the price */
 /* Rate cards are buttons: clicking one selects it (dark) and the Reel estimate follows */
-button.rates-card { font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, translate 0.25s ease; }
-button.rates-card:not(.is-featured):hover { translate: 0 -3px; }
-button.rates-card:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+.rates-card[role='radio'] { font: inherit; text-align: left; cursor: pointer; transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, translate 0.25s ease; }
+.rates-card[role='radio']:not(.is-featured):hover { translate: 0 -3px; }
+.rates-card[role='radio']:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
 .rates-card > .rates-name, .rates-card > .rates-line { display: block; }
 .rates-card.is-featured.is-outlined { border-color: #111; }
 .rates-card.is-featured .rates-tag.is-dark { color: #111; background: #fff; border-color: #fff; }
@@ -544,10 +544,8 @@ button.rates-card:focus-visible { outline: 2px solid #111; outline-offset: 3px; 
 @media (max-width: 900px) { .export-inline { padding: 6px 12px; font-size: 12px; } }
 .bonus-title { margin: 0 0 16px; font-family: var(--font-sans); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; } /* same as the terms box title */
 @media (max-width: 900px) { .bonus-title { margin-bottom: 10px; font-size: 14.5px; } }
-/* Each rate card sits in a cell with its "Reach out" email button underneath */
-.rates-cell { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.rates-cell > .rates-card { flex: 1; }
-.rates-reach { display: block; padding: 11px 14px; font-family: var(--font-sans); font-size: 14px; color: #111; text-align: center; text-decoration: none; background: #fff; border: 1px solid #dddde0; border-radius: 12px; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-.rates-reach:hover { color: #fff; background: #111; border-color: #111; }
-.rates-reach:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
-@media (max-width: 900px) { .rates-reach { padding: 8px 10px; font-size: 12px; } }
+/* "Reach out" (email) at the bottom of the selected card only */
+.rates-reach { display: block; margin-top: 16px; padding: 11px 14px; font-family: var(--font-sans); font-size: 14px; color: #111; text-align: center; text-decoration: none; background: #fff; border: 1px solid #fff; border-radius: 12px; transition: background 0.2s, color 0.2s; animation: aud-in 0.35s ease both; }
+.rates-reach:hover { color: #fff; background: transparent; }
+.rates-reach:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 900px) { .rates-reach { margin-top: 10px; padding: 8px 10px; font-size: 12px; } }
