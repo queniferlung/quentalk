@@ -544,3 +544,10 @@ button.rates-card:focus-visible { outline: 2px solid #111; outline-offset: 3px; 
 @media (max-width: 900px) { .export-inline { padding: 6px 12px; font-size: 12px; } }
 .bonus-title { margin: 0 0 16px; font-family: var(--font-serif); font-size: 30px; font-weight: 400; line-height: 1.05; }
 @media (max-width: 900px) { .bonus-title { margin-bottom: 10px; font-size: 24px; } }
+/* Each rate card sits in a cell with its "Reach out" email button underneath */
+.rates-cell { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rates-cell > .rates-card { flex: 1; }
+.rates-reach { display: block; padding: 11px 14px; font-family: var(--font-sans); font-size: 14px; color: #111; text-align: center; text-decoration: none; background: #fff; border: 1px solid #dddde0; border-radius: 12px; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.rates-reach:hover { color: #fff; background: #111; border-color: #111; }
+.rates-reach:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+@media (max-width: 900px) { .rates-reach { padding: 8px 10px; font-size: 12px; } }
