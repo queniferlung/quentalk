@@ -7,9 +7,6 @@ import { prefersReducedMotion } from '../motion'
  */
 const DATA_URL = 'https://qthos.co/data.json'
 
-/** New followers in the last 28 days, from Instagram's account insights (Dec 10, 2026) */
-const NEW_FOLLOWERS_28 = 1573
-
 const NS = 'http://www.w3.org/2000/svg'
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -80,9 +77,6 @@ function build(data: Data): Metric[] {
   }
   const follows: [string, number][] =
     L && tday(L.date) > tday(followers[followers.length - 1][0]) ? [...followers, [L.date, L.followers]] : followers
-  // New followers in the last 28 days (Instagram's own figure, Dec 10); the line is the follower count over those days
-  const end = tday(follows[follows.length - 1][0])
-  const lastMonth = follows.filter(([d]) => tday(d) >= end - 28)
   const months = data.monthly.map((m) => ({ name: MONTHS[Number(m.month.slice(5)) - 1], views: m.views }))
   const monthlyAvg = months.reduce((t, m) => t + m.views, 0) / months.length
 
@@ -94,13 +88,6 @@ function build(data: Data): Metric[] {
       sub: '',
       unit: 'followers',
       points: follows.map(([d, v]) => ({ label: day(d), t: tday(d), value: v })),
-    },
-    {
-      label: 'New followers',
-      value: '+' + full(NEW_FOLLOWERS_28),
-      sub: 'last 28 days',
-      unit: 'followers',
-      points: lastMonth.map(([d, v]) => ({ label: day(d), t: tday(d), value: v })),
     },
     {
       label: 'Monthly average views',
