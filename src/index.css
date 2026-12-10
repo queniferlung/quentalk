@@ -466,11 +466,11 @@ html.section-swap body { touch-action: pinch-zoom; }
   .rates-filters { gap: 6px; margin-bottom: 10px; }
   .rates-filters button { padding: 5px 10px; font-size: 12px; }
 }
-/* A/B card: a black outline, and three small vertical frames for its 3 videos */
-.rates-card.is-outlined { border: 2px solid #111; }
-.rates-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.rates-videos { display: flex; gap: 4px; margin-top: -4px; }
-.rates-videos i { width: 13px; height: 23px; border: 1.5px solid #111; border-radius: 3px; }
+/* A/B card: a thick black outline with a "Best deal" label sitting on its top edge */
+.rates-card { position: relative; }
+.rates-card.is-outlined { border: 3px solid #111; }
+.rates-badge { position: absolute; top: 0; left: 50%; translate: -50% -50%; padding: 5px 14px; font-size: 13px; color: #fff; white-space: nowrap; background: #111; border-radius: 999px; }
 @media (max-width: 900px) {
-  .rates-videos i { width: 9px; height: 16px; border-width: 1.25px; border-radius: 2px; }
+  .rates-card.is-outlined { border-width: 2.5px; }
+  .rates-badge { padding: 3px 10px; font-size: 11px; }
 }
