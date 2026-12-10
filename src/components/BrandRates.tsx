@@ -1,4 +1,4 @@
-/** Brand rates: the two offers side by side, one row per question a brand asks. */
+/** Brand rates: three tiers side by side (highest first), one row per question a brand asks. */
 const REACH = [
   { value: '10,487', label: 'followers' },
   { value: '1,267,765', label: 'views, last 28 days' },
@@ -17,6 +17,7 @@ export default function BrandRates() {
         <tr>
           <td />
           <th scope="col">Brand partnership</th>
+          <th scope="col">Trial Reel</th>
           <th scope="col">UGC</th>
         </tr>
       </thead>
@@ -28,17 +29,22 @@ export default function BrandRates() {
             <small>+ view bonus</small>
           </td>
           <td className="rates-price">
+            $450<span> / Reel</span>
+          </td>
+          <td className="rates-price">
             $150–$250<span> / video</span>
           </td>
         </tr>
         <tr>
           <th scope="row">Posted on</th>
           <td>@queniferlung</td>
+          <td>@queniferlung, as a trial Reel</td>
           <td>Not posted on my feed</td>
         </tr>
         <tr>
           <th scope="row">You get</th>
           <td>A Reel to my audience</td>
+          <td>A Reel shown to non-followers first</td>
           <td>A finished vertical video for your own ads and organic</td>
         </tr>
         <tr>
@@ -53,6 +59,7 @@ export default function BrandRates() {
               ))}
             </dl>
           </td>
+          <td className="rates-muted">Reaches new viewers, where 95% of my views already come from</td>
           <td className="rates-muted">Priced on the video, not on my audience</td>
         </tr>
       </tbody>

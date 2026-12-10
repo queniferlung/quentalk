@@ -369,13 +369,14 @@ html.section-swap body { touch-action: pinch-zoom; }
 }
 
 /* Brand rates table (BrandRates.tsx) */
-.rates { width: 100%; max-width: 1100px; border-collapse: collapse; font-family: var(--font-sans); font-size: 16px; color: #111; text-align: left; }
+.rates { width: 100%; max-width: 1240px; border-collapse: collapse; font-family: var(--font-sans); font-size: 16px; color: #111; text-align: left; }
 .rates thead th { padding: 0 24px 16px 0; font-family: var(--font-serif); font-size: clamp(1.6rem, 2.3vw, 2.3rem); font-weight: 400; line-height: 1; }
 .rates tbody th { width: 130px; padding: 18px 24px 18px 0; font-size: 13px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: #777; vertical-align: top; }
 .rates tbody td { padding: 16px 32px 16px 0; vertical-align: top; line-height: 1.35; }
 .rates tbody tr { border-top: 1px solid rgb(0 0 0 / 0.12); }
 .rates thead td, .rates thead th { width: auto; }
-.rates th:nth-child(2), .rates td:nth-child(2) { width: 52%; }
+.rates th:nth-child(2), .rates td:nth-child(2) { width: 44%; }
+.rates th:nth-child(3), .rates td:nth-child(3) { width: 22%; }
 .rates-price { font-family: var(--font-serif); font-size: clamp(1.9rem, 2.8vw, 2.8rem); line-height: 1; }
 .rates-price span { font-family: var(--font-sans); font-size: 15px; color: #555; }
 .rates-price small { display: block; margin-top: 8px; font-family: var(--font-sans); font-size: 15px; color: #555; }
@@ -390,7 +391,11 @@ html.section-swap body { touch-action: pinch-zoom; }
   .rates tbody td { padding: 11px 12px 11px 0; }
   .rates-price { font-size: 24px; }
   .rates-price span, .rates-price small { font-size: 12px; }
-  .rates-reach { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+  .rates th:nth-child(2), .rates td:nth-child(2) { width: 40%; }
+  .rates th:nth-child(3), .rates td:nth-child(3) { width: auto; }
+  .rates thead th { font-size: 18px; }
+  .rates-price { font-size: 20px; }
+  .rates-reach { grid-template-columns: minmax(0, 1fr); gap: 5px; }
   .rates-reach dt { font-size: 14px; }
   .rates-reach dd { font-size: 10.5px; }
 }
