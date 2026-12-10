@@ -46,7 +46,7 @@ export default function ReelEstimate() {
           <label htmlFor="est-tier">Tier</label>
           <select id="est-tier" value={base} onChange={(e) => setBase(Number(e.target.value))}>
             <option value={750}>Brand partnership — $750 base</option>
-            <option value={450}>Trial Reel — $450 base</option>
+            <option value={600}>Trial Reel — $600 base</option>
           </select>
           <label htmlFor="est-views">Views at 30 days</label>
           <input
@@ -68,7 +68,7 @@ export default function ReelEstimate() {
           </div>
           <p className="bonus-hint">
             Average Reel ({AVERAGE_REEL.toLocaleString('en-US')} views) = {money(totalOf(750, AVERAGE_REEL))} on Partnership,{' '}
-            {money(totalOf(450, AVERAGE_REEL))} on Trial.
+            {money(totalOf(600, AVERAGE_REEL))} on Trial.
           </p>
         </div>
         <div className="bonus-panel">

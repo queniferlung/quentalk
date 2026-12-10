@@ -427,7 +427,7 @@ html.section-swap body { touch-action: pinch-zoom; }
 .bonus-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; } /* the note sits under the title */
 .bonus-head h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(1.8rem, 2.8vw, 2.8rem); font-weight: 400; line-height: 1; letter-spacing: -0.015em; }
 .bonus-head p { margin: 0; font-size: 14px; color: #5a5a5e; }
-.bonus-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } /* the estimate on the left, the terms on the right */
+.bonus-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 16px; } /* the estimate on the left, the terms (narrow) on the right */
 .bonus-panel { padding: 24px; background: #fff; border: 1px solid #dddde0; border-radius: 20px; }
 .bonus-panel h4 { margin: 0 0 6px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 .bonus-panel p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #5a5a5e; }
