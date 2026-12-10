@@ -198,6 +198,9 @@ function Brands() {
             <div className="mt-[64px] max-[900px]:mt-[40px]">
               <ReelEstimate selected={tier} onSelect={setTier} />
             </div>
+            <p className="rates-contact">
+              For any questions, reach out <a href="mailto:queniferlung@gmail.com">queniferlung@gmail.com</a>
+            </p>
           </div>
         </section>
       </main>
