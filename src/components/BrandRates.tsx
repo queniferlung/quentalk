@@ -35,7 +35,7 @@ export const TIERS: Tier[] = [
     bonus: true,
     badge: 'Best deal',
     revisions: 5,
-    each: '$317/Reel',
+    each: '$317/Trial Reel',
   },
   { id: 'ugc', name: 'UGC', base: 250, per: 'video', tag: 'No view bonus', bonus: false, quiet: true, revisions: 2 },
 ]
