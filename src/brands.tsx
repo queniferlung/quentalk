@@ -1,4 +1,4 @@
-import { StrictMode, useSyncExternalStore } from 'react'
+import { StrictMode, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import AccountAnalytics from './components/AccountAnalytics'
@@ -8,6 +8,7 @@ import BrandRates from './components/BrandRates'
 import FitToScreen from './components/FitToScreen'
 import ReelCarousel from './components/ReelCarousel'
 import ReelEstimate from './components/ReelEstimate'
+import { prefersReducedMotion } from './motion'
 import { useSectionSwap } from './useSectionSwap'
 
 /** Phones and narrow tablets: the audience insights get a section of their own, below the analytics */
@@ -33,6 +34,40 @@ function Brands() {
   const SECTIONS = narrow ? 5 : 4
   const RATES = SECTIONS - 2
   const at = Math.min(useSectionSwap(SECTIONS), SECTIONS - 1)
+
+  /*
+   * The first time section 2 opens (side by side layout only): the analytics fade in at the middle
+   * of the screen, slide left into place, then the audience insights fade in on the right.
+   */
+  const analytics = useRef<HTMLDivElement>(null)
+  const audience = useRef<HTMLDivElement>(null)
+  const introPlayed = useRef(false)
+  useLayoutEffect(() => {
+    const left = analytics.current
+    const right = audience.current
+    if (at !== 1 || narrow || introPlayed.current || !left || !right) return
+    introPlayed.current = true
+    if (prefersReducedMotion()) return
+    const box = left.getBoundingClientRect()
+    const toMiddle = `translateX(${(window.innerWidth / 2 - (box.left + box.width / 2)).toFixed(1)}px)`
+    const START = 300 // the section itself starts fading in after 0.3s
+    left.animate(
+      [
+        { opacity: 0, transform: toMiddle, easing: 'ease-out' },
+        { opacity: 1, transform: toMiddle, offset: 0.3 },
+        { opacity: 1, transform: toMiddle, offset: 0.5, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 2200, delay: START, fill: 'backwards' },
+    )
+    right.animate(
+      [
+        { opacity: 0, transform: 'translateY(8px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 800, delay: START + 2000, easing: 'ease-out', fill: 'backwards' },
+    )
+  }, [at, narrow])
   return (
     <>
       <Backdrop />
@@ -60,13 +95,17 @@ function Brands() {
 
         {/* 2. Account analytics: the Instagram stats and graph on the left, audience insights on the right */}
         <section className={section(at === 1)} aria-hidden={at !== 1} inert={at !== 1}>
-          <div className="min-w-0">
+          <div ref={analytics} className="relative z-10 min-w-0">
             <h2 className="mb-[28px] font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[18px] max-[900px]:text-center">
               Account Analytics
             </h2>
             <AccountAnalytics shown={at === 1} />
           </div>
-          {!narrow && <Audience />}
+          {!narrow && (
+            <div ref={audience} className="flex min-w-0 justify-end">
+              <Audience />
+            </div>
+          )}
         </section>
 
         {/* Phones only: the audience insights get their own section */}
