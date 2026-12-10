@@ -1,77 +1,25 @@
-/** Brand rates: three tiers as cards (the partnership dark), the A/B package below. */
+/** Brand rates: four equal cards in one row, each a name, a price, one line and one tag. */
 const TIERS = [
-  {
-    name: 'Brand partnership',
-    pill: 'Collab post',
-    price: '$750',
-    per: 'Reel',
-    bonus: '+ view bonus',
-    posted: '@queniferlung, as a collab post',
-    get: 'A Reel to my audience',
-    featured: true,
-  },
-  {
-    name: 'Trial Reel',
-    price: '$450',
-    per: 'Reel',
-    bonus: '+ view bonus',
-    posted: 'As a trial Reel, then my feed after 72 hours as a collab',
-    get: 'Seen by non-followers first, then my audience',
-  },
-  {
-    name: 'UGC',
-    price: '$250',
-    per: 'video',
-    bonus: 'No view bonus',
-    posted: 'Not posted on my feed',
-    get: 'A finished video for your ads and organic',
-  },
+  { name: 'Brand partnership', price: '$750', per: 'Reel', line: 'Collab post to my followers', tag: '+ view bonus', featured: true },
+  { name: 'Trial Reel', price: '$450', per: 'Reel', line: 'Non-followers first, my feed after 72 hours', tag: '+ view bonus' },
+  { name: 'A/B test', price: '$950', per: '3 trial Reels', line: 'Test 3 hooks, the winner goes to my feed', tag: 'Save $400' },
+  { name: 'UGC', price: '$250', per: 'video', line: 'For your ads, not posted on my feed', tag: 'No view bonus', quiet: true },
 ]
 
 export default function BrandRates() {
   return (
     <div className="rates">
-      <div className="rates-grid">
-        {TIERS.map((t) => (
-          <article key={t.name} className={`rates-card ${t.featured ? 'is-featured' : ''}`}>
-            <div className="rates-label">
-              <span>{t.name}</span>
-              {t.pill && <span className="rates-pill">{t.pill}</span>}
-            </div>
-            <div className="rates-price">
-              <strong>{t.price}</strong>
-              <span>/ {t.per}</span>
-            </div>
-            <div className={`rates-bonus ${t.bonus.startsWith('No') ? 'is-none' : ''}`}>{t.bonus}</div>
-            <dl className="rates-rows">
-              <dt>Posted on</dt>
-              <dd>{t.posted}</dd>
-              <dt>You get</dt>
-              <dd>{t.get}</dd>
-            </dl>
-          </article>
-        ))}
-      </div>
-
-      <article className="rates-card rates-package">
-        <div>
-          <div className="rates-label">
-            <span>A/B test · Trial Reels</span>
-            <span className="rates-pill">3 Reels</span>
-          </div>
+      {TIERS.map((t) => (
+        <article key={t.name} className={`rates-card ${t.featured ? 'is-featured' : ''}`}>
+          <h3 className="rates-name">{t.name}</h3>
           <div className="rates-price">
-            <strong>$950</strong>
-            <span>/ package</span>
+            <strong>{t.price}</strong>
+            <span>/ {t.per}</span>
           </div>
-        </div>
-        <dl className="rates-rows">
-          <dt>You get</dt>
-          <dd>3 trial Reels to test 3 hooks, then post the winner on my feed to followers</dd>
-          <dt>Saves</dt>
-          <dd>$400 on buying three separately ($1,350)</dd>
-        </dl>
-      </article>
-
+          <p className="rates-line">{t.line}</p>
+          <span className={`rates-tag ${t.quiet ? 'is-quiet' : ''}`}>{t.tag}</span>
+        </article>
+      ))}
     </div>
   )
 }

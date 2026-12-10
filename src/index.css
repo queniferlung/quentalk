@@ -369,46 +369,36 @@ html.section-swap body { touch-action: pinch-zoom; }
   .aud-panel { min-height: 230px; }
 }
 
-/* Brand rates (BrandRates.tsx): tier cards, then the A/B package */
-.rates { font-family: var(--font-sans); color: #111; }
+/* Brand rates (BrandRates.tsx): four equal cards in one row */
 .rates-handle { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; font-family: var(--font-sans); font-size: 14px; color: #111; white-space: nowrap; text-decoration: none; background: #fff; border: 1px solid #dddde0; border-radius: 999px; }
 .rates-handle:hover { border-color: #111; }
-.rates-grid { display: grid; grid-template-columns: 1.08fr 1fr 1fr; gap: 14px; }
-.rates-card { display: flex; flex-direction: column; padding: 22px 22px 20px; background: #fff; border: 1px solid #dddde0; border-radius: 20px; }
+.rates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; font-family: var(--font-sans); color: #111; }
+.rates-card { display: flex; flex-direction: column; min-height: 300px; padding: 26px 24px 24px; background: #fff; border: 1px solid #dddde0; border-radius: 20px; }
 .rates-card.is-featured { color: #fff; background: #111; border-color: #111; }
-.rates-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8a8e; }
-.is-featured .rates-label { color: #c7c7cc; }
-.rates-pill { padding: 4px 10px; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #fff; background: #111; border-radius: 999px; }
-.is-featured .rates-pill { color: #111; background: #fff; }
-.rates-price { display: flex; align-items: baseline; gap: 6px; }
-.rates-price strong { font-family: var(--font-serif); font-size: clamp(2.6rem, 3.6vw, 3.5rem); font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
+.rates-name { margin: 0 0 22px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8a8e; }
+.is-featured .rates-name { color: #c7c7cc; }
+.rates-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.rates-price strong { font-family: var(--font-serif); font-size: clamp(2.8rem, 4vw, 4rem); font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
 .rates-price span { font-size: 15px; color: #5a5a5e; }
 .is-featured .rates-price span { color: #c7c7cc; }
-.rates-bonus { align-self: flex-start; margin-top: 10px; padding: 5px 10px; font-size: 13px; background: #f7f7f5; border: 1px solid #dddde0; border-radius: 999px; }
-.rates-bonus.is-none { opacity: 0.55; }
-.is-featured .rates-bonus { color: #fff; background: rgb(255 255 255 / 0.12); border-color: transparent; }
-.rates-rows { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid #dddde0; }
-.is-featured .rates-rows { border-top-color: rgb(128 128 128 / 0.3); }
-.rates-rows dt { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8a8e; }
-.is-featured .rates-rows dt { color: #c7c7cc; }
-.rates-rows dd { margin: 4px 0 12px; font-size: 15px; line-height: 1.4; }
-.rates-rows dd:last-child { margin-bottom: 0; }
-.rates-package { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; align-items: center; margin-top: 14px; }
-.rates-package .rates-rows { margin: 0; padding: 0 0 0 32px; border-top: 0; border-left: 1px solid #dddde0; }
+.rates-line { margin: 18px 0 24px; font-size: 16px; line-height: 1.4; }
+.rates-tag { align-self: flex-start; margin-top: auto; padding: 6px 12px; font-size: 13px; background: #f7f7f5; border: 1px solid #dddde0; border-radius: 999px; }
+.rates-tag.is-quiet { opacity: 0.55; }
+.is-featured .rates-tag { color: #fff; background: rgb(255 255 255 / 0.12); border-color: transparent; }
+@media (max-width: 1100px) {
+  .rates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rates-card { min-height: 0; }
+  .rates-tag { margin-top: auto; }
+}
 @media (max-width: 900px) {
   .rates-handle { padding: 5px 10px; font-size: 12px; }
-  .rates-grid { grid-template-columns: 1fr; gap: 8px; }
-  .rates-card { padding: 14px 16px; border-radius: 16px; }
-  .rates-label { margin-bottom: 6px; font-size: 10px; }
-  .rates-pill { padding: 3px 8px; font-size: 11px; }
-  .rates-price strong { font-size: 34px; }
-  .rates-price span { font-size: 13px; }
-  .rates-bonus { margin-top: 6px; padding: 3px 8px; font-size: 11.5px; }
-  .rates-rows { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin-top: 10px; padding-top: 10px; }
-  .rates-rows dt { font-size: 9.5px; padding-top: 2px; }
-  .rates-rows dd { margin: 0; font-size: 12.5px; line-height: 1.35; }
-  .rates-package { grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
-  .rates-package .rates-rows { margin-top: 0; padding: 10px 0 0; border-left: 0; border-top: 1px solid #dddde0; }
+  .rates { gap: 8px; }
+  .rates-card { padding: 14px 14px 14px; border-radius: 16px; }
+  .rates-name { margin-bottom: 10px; font-size: 9.5px; letter-spacing: 0.1em; }
+  .rates-price strong { font-size: 32px; }
+  .rates-price span { font-size: 12px; }
+  .rates-line { margin: 10px 0 12px; font-size: 12.5px; line-height: 1.35; }
+  .rates-tag { padding: 4px 9px; font-size: 11px; }
 }
 
 /* Audience tab: gender and age as two pies side by side, keys underneath */
