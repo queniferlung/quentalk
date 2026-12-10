@@ -10,7 +10,7 @@ const KPIS = [
 const GENDER = [
   { label: 'Female', pct: 40.1 },
   { label: 'Male', pct: 29.7 },
-  { label: 'Not recorded', pct: 30.2 },
+  { label: 'Not recorded', pct: 30.2, quiet: true },
 ]
 const AGE = [
   { label: '13–17', pct: 2.2 },
@@ -59,7 +59,8 @@ const DAY_NAMES: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 
 /** Greys from ink to pale, for the parts of one bar */
 const SHADES = ['#111', '#555', '#8a8a8a', '#b3b3b3', '#cfcfcf', '#dcdcdc', '#e6e6e6']
 
-type Part = { label: string; pct: number }
+/** quiet: named in the key without its percentage */
+type Part = { label: string; pct: number; quiet?: boolean }
 
 /** One bar split into parts, with the bigger parts named underneath */
 function SplitBar({ title, parts, order }: { title: string; parts: Part[]; order?: number[] }) {
@@ -80,7 +81,7 @@ function SplitBar({ title, parts, order }: { title: string; parts: Part[]; order
         {named.map((p) => (
           <li key={p.label}>
             <i style={{ background: p.shade }} />
-            {p.label} <b>{p.pct}%</b>
+            {p.label} {!p.quiet && <b>{p.pct}%</b>}
           </li>
         ))}
         {rest.length > 0 && (
