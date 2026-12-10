@@ -1,34 +1,73 @@
-/** Brand rates: four equal cards in one row, each a name, a price, one line and one tag. */
-const TIERS: { name: string; price: string; per: string; line?: string; tag: string; featured?: boolean; quiet?: boolean; badge?: string; revisions: number; each?: string }[] = [
-  { name: 'Brand partnership', price: '$750', per: 'Reel', line: 'Collab post to my followers', tag: '+ view bonus', featured: true, revisions: 2 },
-  { name: 'Trial Reel', price: '$600', per: 'Reel', line: 'Non-followers first\n\nPosted on my feed after 72 hours', tag: '+ view bonus', revisions: 2 },
-  { name: 'A/B test', price: '$950', per: '3 Trial Reels', line: 'Test 3 videos with non-followers\n\nBest Reel posted on my feed after 72 hours', tag: '+ view bonus (top video only)', badge: 'Best deal', revisions: 5, each: '$317/Reel' },
-  { name: 'UGC', price: '$250', per: 'video', tag: 'No view bonus', quiet: true, revisions: 2 },
+/** The four rate tiers, shared by the rate cards and the Reel estimate */
+export type Tier = {
+  id: 'partnership' | 'trial' | 'ab' | 'ugc'
+  name: string
+  base: number
+  per: string
+  line?: string
+  tag: string
+  bonus: boolean
+  quiet?: boolean
+  badge?: string
+  revisions: number
+  each?: string
+}
+
+export const TIERS: Tier[] = [
+  { id: 'partnership', name: 'Brand partnership', base: 750, per: 'Reel', line: 'Collab post to my followers', tag: '+ view bonus', bonus: true, revisions: 2 },
+  {
+    id: 'trial',
+    name: 'Trial Reel',
+    base: 600,
+    per: 'Reel',
+    line: 'Non-followers first\n\nPosted on my feed after 72 hours',
+    tag: '+ view bonus',
+    bonus: true,
+    revisions: 2,
+  },
+  {
+    id: 'ab',
+    name: 'A/B test',
+    base: 950,
+    per: '3 Trial Reels',
+    line: 'Test 3 videos with non-followers\n\nBest Reel posted on my feed after 72 hours',
+    tag: '+ view bonus (top video only)',
+    bonus: true,
+    badge: 'Best deal',
+    revisions: 5,
+    each: '$317/Reel',
+  },
+  { id: 'ugc', name: 'UGC', base: 250, per: 'video', tag: 'No view bonus', bonus: false, quiet: true, revisions: 2 },
 ]
 
-export default function BrandRates() {
+/** Brand rates: four equal cards; clicking one selects it (dark) and the Reel estimate follows. */
+export default function BrandRates({ selected, onSelect }: { selected: Tier['id']; onSelect: (id: Tier['id']) => void }) {
   return (
-    <div className="rates">
+    <div className="rates" role="radiogroup" aria-label="Choose a rate">
       {TIERS.map((t) => (
-        <article
-          key={t.name}
-          className={`rates-card ${t.featured ? 'is-featured' : ''} ${t.badge ? 'is-outlined' : ''}`}
+        <button
+          key={t.id}
+          type="button"
+          role="radio"
+          aria-checked={selected === t.id}
+          onClick={() => onSelect(t.id)}
+          className={`rates-card ${selected === t.id ? 'is-featured' : ''} ${t.badge ? 'is-outlined' : ''}`}
         >
           {/* a small rounded label sitting on the card's top edge */}
           {t.badge && <span className="rates-badge">{t.badge}</span>}
-          <h3 className="rates-name">{t.name}</h3>
-          <div className="rates-price">
-            <strong>{t.price}</strong>
+          <span className="rates-name">{t.name}</span>
+          <span className="rates-price">
+            <strong>${t.base}</strong>
             <span>/ {t.per}</span>
-          </div>
+          </span>
           {/* the A/B package's price per Reel, under its price */}
           {t.each && <span className="rates-tag is-dark rates-each">{t.each}</span>}
-          {t.line && <p className="rates-line">{t.line}</p>}
-          <div className="rates-tags">
+          {t.line && <span className="rates-line">{t.line}</span>}
+          <span className="rates-tags">
             <span className={`rates-tag ${t.quiet ? 'is-quiet' : ''}`}>{t.tag}</span>
             <span className="rates-tag">{t.revisions} revisions</span>
-          </div>
-        </article>
+          </span>
+        </button>
       ))}
     </div>
   )

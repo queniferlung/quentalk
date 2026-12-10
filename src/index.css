@@ -527,3 +527,14 @@ html.section-swap body { touch-action: pinch-zoom; }
 }
 .aud-note { margin-left: 8px; letter-spacing: 0; text-transform: none; color: #999; }
 .rates-each { align-self: flex-start; margin-top: 10px; }
+/* Rate cards are buttons: clicking one selects it (dark) and the Reel estimate follows */
+button.rates-card { font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, translate 0.25s ease; }
+button.rates-card:not(.is-featured):hover { translate: 0 -3px; }
+button.rates-card:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+.rates-card > .rates-name, .rates-card > .rates-line { display: block; }
+.rates-card.is-featured.is-outlined { border-color: #111; }
+.rates-card.is-featured .rates-tag.is-dark { color: #111; background: #fff; border-color: #fff; }
+.bonus-tier { margin: 0 0 14px !important; font-family: var(--font-serif); font-size: 26px !important; line-height: 1.1 !important; color: #111 !important; }
+.bonus-calc input:disabled { color: #aaa; }
+.bonus-examples button:disabled { cursor: default; opacity: 0.45; }
+.bonus-examples button:disabled:hover { background: none; }

@@ -4,7 +4,7 @@ import './index.css'
 import AccountAnalytics from './components/AccountAnalytics'
 import Audience from './components/Audience'
 import Backdrop from './components/Backdrop'
-import BrandRates from './components/BrandRates'
+import BrandRates, { type Tier } from './components/BrandRates'
 import ReelCarousel from './components/ReelCarousel'
 import ReelEstimate from './components/ReelEstimate'
 import { prefersReducedMotion } from './motion'
@@ -32,6 +32,9 @@ function Brands() {
   const narrow = useNarrow()
   const SECTIONS = narrow ? 4 : 3
   const at = Math.min(useSectionSwap(SECTIONS), SECTIONS - 1)
+
+  // The rate card chosen in Brand Rates; the Reel estimate below follows it
+  const [tier, setTier] = useState<Tier['id']>('partnership')
 
   // Export: lay out section 2 onwards for print (every tab, final numbers), open the print dialog
   // (where "Save as PDF" makes the file), then put the page back
@@ -156,9 +159,9 @@ function Brands() {
                 Brand Rates
               </h2>
             </div>
-            <BrandRates />
+            <BrandRates selected={tier} onSelect={setTier} />
             <div className="mt-[64px] max-[900px]:mt-[40px]">
-              <ReelEstimate />
+              <ReelEstimate selected={tier} />
             </div>
           </div>
         </section>
