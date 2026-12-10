@@ -21,9 +21,9 @@ function Brands() {
             href="https://www.instagram.com/queniferlung/"
             target="_blank"
             rel="noopener"
-            className="mt-[14px] inline-block font-sans text-[13px] leading-none text-[#555] underline-offset-4 hover:text-black hover:underline"
+            className="mt-[30px] inline-block font-sans text-[17px] leading-none text-[#555] underline-offset-4 hover:text-black hover:underline"
           >
-            by @queniferlung
+            By @queniferlung
           </a>
         </div>
         <ReelCarousel />
