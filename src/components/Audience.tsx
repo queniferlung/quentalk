@@ -142,11 +142,11 @@ function Activity() {
   )
 }
 
-const TABS = ['Audience', 'Location', "Followers' active times"] as const
+const TABS = ['Location', 'Audience', "Followers' active times"] as const
 
 /** Audience insights: four headline numbers, then one tab at a time. */
 export default function Audience() {
-  const [tab, setTab] = useState<(typeof TABS)[number]>('Audience')
+  const [tab, setTab] = useState<(typeof TABS)[number]>(TABS[0])
   return (
     <div className="aud">
       <p className="aud-range">Last 28 days</p>

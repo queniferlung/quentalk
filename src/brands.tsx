@@ -4,6 +4,7 @@ import './index.css'
 import AccountAnalytics from './components/AccountAnalytics'
 import Audience from './components/Audience'
 import Backdrop from './components/Backdrop'
+import BrandRates from './components/BrandRates'
 import ReelCarousel from './components/ReelCarousel'
 import { useSectionSwap } from './useSectionSwap'
 
@@ -72,12 +73,13 @@ function Brands() {
           </section>
         )}
 
-        {/* Brand rates (title only for now) */}
+        {/* Brand rates: the two offers in one table, across the full width */}
         <section className={section(at === SECTIONS - 1)} aria-hidden={at !== SECTIONS - 1} inert={at !== SECTIONS - 1}>
-          <div className="min-w-0 self-start pt-[20svh] max-[900px]:pt-0 max-[900px]:self-center">
-            <h2 className="font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:text-center">
+          <div className="col-span-full min-w-0">
+            <h2 className="mb-[34px] font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[20px] max-[900px]:text-center">
               Brand Rates
             </h2>
+            <BrandRates />
           </div>
         </section>
       </main>
