@@ -4,7 +4,6 @@ import { useState, type CSSProperties } from 'react'
 const KPIS = [
   { value: '95%', label: 'of views from non-followers' },
   { value: '99%', label: 'of interactions from Reels' },
-  { value: '+1,573', label: 'new followers' },
   { value: '7,461', label: 'profile visits' },
 ]
 /** Among the 70% of followers whose gender Instagram has recorded */
