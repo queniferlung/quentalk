@@ -60,6 +60,19 @@ function Brands() {
       ],
       { duration: 2200, delay: START, fill: 'backwards' },
     )
+    // the heading is centred over the tiles and graph while in the middle, then moves to the left edge with them
+    const heading = left.querySelector('h2')
+    if (heading) {
+      const centre = `translateX(${((box.width - heading.getBoundingClientRect().width) / 2).toFixed(1)}px)`
+      heading.animate(
+        [
+          { transform: centre },
+          { transform: centre, offset: 0.5, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' },
+          { transform: 'none' },
+        ],
+        { duration: 2200, delay: START, fill: 'backwards' },
+      )
+    }
     right.animate(
       [
         { opacity: 0, transform: 'translateY(8px)' },
@@ -96,7 +109,7 @@ function Brands() {
         {/* 2. Account analytics: the Instagram stats and graph on the left, audience insights on the right */}
         <section className={section(at === 1)} aria-hidden={at !== 1} inert={at !== 1}>
           <div ref={analytics} className="relative z-10 min-w-0">
-            <h2 className="mb-[28px] font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[18px] max-[900px]:text-center">
+            <h2 className="mb-[28px] w-fit font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[18px] max-[900px]:text-center">
               Account Analytics
             </h2>
             <AccountAnalytics shown={at === 1} />
