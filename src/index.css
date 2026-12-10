@@ -424,7 +424,7 @@ html.section-swap body { touch-action: pinch-zoom; }
 
 /* How the view bonus works + Reel estimate (ReelEstimate.tsx), laid out like the Brand Rates sheet */
 .bonus { font-family: var(--font-sans); color: #111; }
-.bonus-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.bonus-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; } /* the note sits under the title */
 .bonus-head h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(1.8rem, 2.8vw, 2.8rem); font-weight: 400; line-height: 1; letter-spacing: -0.015em; }
 .bonus-head p { margin: 0; font-size: 14px; color: #5a5a5e; }
 .bonus-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } /* the estimate on the left, the terms on the right */
