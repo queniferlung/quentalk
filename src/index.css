@@ -457,13 +457,13 @@ html.section-swap body { touch-action: pinch-zoom; }
   .bonus-result strong { font-size: 28px; }
 }
 /* Brand rates filters: small rectangles above the cards that reorder them */
-.rates-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; font-family: var(--font-sans); }
+.rates-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; font-family: var(--font-sans); }
 .rates-filters button { padding: 7px 14px; font: inherit; font-size: 14px; color: #555; cursor: pointer; background: rgb(255 255 255 / 0.55); border: 1px solid #dddde0; border-radius: 8px; transition: background 0.25s, color 0.25s, border-color 0.25s; }
 .rates-filters button:hover { color: #111; border-color: #111; }
 .rates-filters button[aria-pressed='true'] { color: #fff; background: #111; border-color: #111; }
 .rates-filters button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
 @media (max-width: 900px) {
-  .rates-filters { gap: 6px; margin-bottom: 10px; }
+  .rates-filters { gap: 6px; margin-bottom: 18px; }
   .rates-filters button { padding: 5px 10px; font-size: 12px; }
 }
 /* A/B card: a thick black outline with a "Best deal" label sitting on its top edge */
