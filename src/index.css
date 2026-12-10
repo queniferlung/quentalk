@@ -400,3 +400,11 @@ html.section-swap body { touch-action: pinch-zoom; }
   .rates-reach dt { font-size: 14px; }
   .rates-reach dd { font-size: 10.5px; }
 }
+/* Audience tab: gender and age as two pies side by side, keys underneath */
+.aud-pie { display: block; width: 132px; height: 132px; }
+.aud-pie path { stroke: #eceef0; stroke-width: 0.8; stroke-linejoin: round; }
+.aud-pie + .aud-key { flex-direction: column; gap: 6px; margin-top: 16px; }
+@media (max-width: 900px) {
+  .aud-pie { width: 104px; height: 104px; }
+  .aud-pie + .aud-key { margin-top: 12px; font-size: 13px; }
+}

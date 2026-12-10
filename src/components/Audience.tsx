@@ -49,40 +49,47 @@ const ACTIVE: [string, number[]][] = [
 ]
 const DAY_NAMES: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }
 
-/** Greys from ink to pale, for the parts of one bar */
-const SHADES = ['#111', '#555', '#8a8a8a', '#b3b3b3', '#cfcfcf', '#dcdcdc', '#e6e6e6']
-
 /** quiet: named in the key without its percentage */
 type Part = { label: string; pct: number; quiet?: boolean }
 
-/** One bar split into parts, with the bigger parts named underneath */
-function SplitBar({ title, parts, order }: { title: string; parts: Part[]; order?: number[] }) {
-  const shown = order ?? parts.map((_, i) => i)
-  const named = shown.map((i) => ({ ...parts[i], shade: SHADES[i] }))
-  // the small parts not named one by one share one "Other" entry
-  const rest = parts.filter((_, i) => !shown.includes(i))
-  const restPct = Math.round(rest.reduce((t, p) => t + p.pct, 0) * 10) / 10
+/** Pie slices, one grey each, darkest first */
+const PIE_SHADES = ['#111', '#6b6b6b', '#a8a8a8', '#d4d4d4']
+
+/** A pie chart with its key underneath. `order` picks the parts named one by one; the rest share one "Other" slice. */
+function Pie({ title, parts, order }: { title: string; parts: Part[]; order?: number[] }) {
+  const named = order ?? parts.map((_, i) => i)
+  const rest = parts.filter((_, i) => !named.includes(i))
+  const slices: Part[] = named.map((i) => parts[i])
+  if (rest.length) slices.push({ label: 'Other', pct: Math.round(rest.reduce((t, p) => t + p.pct, 0) * 10) / 10 })
+  const total = slices.reduce((t, p) => t + p.pct, 0)
+  const R = 50
+  const point = (a: number) => `${(R + R * Math.cos(a)).toFixed(2)} ${(R + R * Math.sin(a)).toFixed(2)}`
+  // each slice starts where the ones before it end, from 12 o'clock, clockwise
+  const turn = (upTo: number) => -Math.PI / 2 + (slices.slice(0, upTo).reduce((t, p) => t + p.pct, 0) / total) * Math.PI * 2
+  const paths = slices.map((p, i) => {
+    const from = turn(i)
+    const to = turn(i + 1)
+    const d = `M${R} ${R} L${point(from)} A${R} ${R} 0 ${to - from > Math.PI ? 1 : 0} 1 ${point(to)} Z`
+    return <path key={p.label} d={d} fill={PIE_SHADES[i % PIE_SHADES.length]} />
+  })
   return (
     <div className="aud-block">
       <h3 className="aud-h">{title}</h3>
-      <div className="aud-split" role="img" aria-label={`${title}: ${parts.map((p) => `${p.label} ${p.pct}%`).join(', ')}`}>
-        {parts.map((p, i) => (
-          <span key={p.label} style={{ flexGrow: p.pct, background: SHADES[i] }} title={`${p.label} ${p.pct}%`} />
-        ))}
-      </div>
+      <svg
+        className="aud-pie"
+        viewBox="0 0 100 100"
+        role="img"
+        aria-label={`${title}: ${slices.map((p) => `${p.label} ${p.pct}%`).join(', ')}`}
+      >
+        {paths}
+      </svg>
       <ul className="aud-key">
-        {named.map((p) => (
-          <li key={p.label}>
-            <i style={{ background: p.shade }} />
+        {slices.map((p, i) => (
+          <li key={p.label} title={p.label === 'Other' ? rest.map((r) => `${r.label} ${r.pct}%`).join(', ') : undefined}>
+            <i style={{ background: PIE_SHADES[i % PIE_SHADES.length] }} />
             {p.label} {!p.quiet && <b>{p.pct}%</b>}
           </li>
         ))}
-        {rest.length > 0 && (
-          <li title={rest.map((p) => `${p.label} ${p.pct}%`).join(', ')}>
-            <i style={{ background: SHADES[SHADES.length - 1] }} />
-            Other <b>{restPct}%</b>
-          </li>
-        )}
       </ul>
     </div>
   )
@@ -158,10 +165,10 @@ export default function Audience() {
       </div>
       <div className="aud-panel" role="tabpanel" aria-label={tab}>
         {tab === 'Audience' && (
-          <>
-            <SplitBar title="Gender" parts={GENDER} />
-            <SplitBar title="Age" parts={AGE} order={[1, 2, 3]} />
-          </>
+          <div className="aud-cols">
+            <Pie title="Gender" parts={GENDER} />
+            <Pie title="Age" parts={AGE} order={[1, 2, 3]} />
+          </div>
         )}
         {tab === 'Location' && (
           <div className="aud-cols">
