@@ -189,7 +189,7 @@ function Brands() {
           inert={at !== SECTIONS - 1}
         >
           <div className="col-span-full mx-auto w-full max-w-[1180px] min-w-0">
-            <div className="mb-[18px] flex items-end justify-between gap-4 max-[900px]:mb-[14px]">
+            <div className="mb-[28px] flex items-end justify-between gap-4 max-[900px]:mb-[20px]">
               <h2 className="font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black">
                 Brand Rates
               </h2>
