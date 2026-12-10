@@ -18,7 +18,6 @@ const EXAMPLES = [
   { text: '25,000 views — Partnership', total: '$750' },
   { text: '50,000 views', total: '$875' },
   { text: '100,000 views', total: '$1,125' },
-  { text: '339,879 views — “Identity based love”', total: '$2,324' },
 ]
 
 export default function ReelEstimate() {
@@ -40,19 +39,6 @@ export default function ReelEstimate() {
         <p>Partnership &amp; Trial only</p>
       </div>
       <div className="bonus-two">
-        <div className="bonus-panel">
-          <h4>Base covers up to 25,000 views</h4>
-          <p>Then +$50 for every additional 10,000 views, pro-rated, counted 30 days after posting. Total capped at $2,500 per Reel.</p>
-          <div className="bonus-examples">
-            {EXAMPLES.map((ex) => (
-              <div key={ex.text}>
-                <span>{ex.text}</span>
-                <strong>{ex.total}</strong>
-              </div>
-            ))}
-          </div>
-        </div>
-
         <div className="bonus-panel bonus-calc">
           <h4>Estimate a Reel</h4>
           <p>Enter expected views to see the total.</p>
@@ -84,6 +70,19 @@ export default function ReelEstimate() {
             {money(totalOf(450, AVERAGE_REEL))} on Trial. Cap $2,500.
           </p>
         </div>
+        <div className="bonus-panel">
+          <h4>Base covers up to 25,000 views</h4>
+          <p>Then +$50 for every additional 10,000 views, pro-rated, counted 30 days after posting. Total capped at $2,500 per Reel.</p>
+          <div className="bonus-examples">
+            {EXAMPLES.map((ex) => (
+              <div key={ex.text}>
+                <span>{ex.text}</span>
+                <strong>{ex.total}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
     </div>
   )
