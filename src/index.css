@@ -163,3 +163,51 @@ html {
     translate: 0 0;
   }
 }
+
+/* Reels carousel on /brands (ReelCarousel.tsx positions each reel; ported from qthos.co) */
+.reel-carousel {
+  --cw: clamp(150px, 17vw, 260px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  margin: 0;
+  padding: 10px 0 26px;
+  list-style: none;
+  perspective: 1500px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.reel-carousel.in { opacity: 1; }
+.reel-carousel.dragging { cursor: grabbing; }
+.reel-carousel.dragging a { pointer-events: none; }
+.reel-carousel > li {
+  grid-area: 1 / 1;
+  width: var(--cw);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  /* a fade mask three reels wide: sliding it fades the reel's left or right edge */
+  -webkit-mask: linear-gradient(to right, transparent 0, #000 33.34%, #000 66.66%, transparent 100%) 50% 0 / 300% 100% no-repeat;
+  mask: linear-gradient(to right, transparent 0, #000 33.34%, #000 66.66%, transparent 100%) 50% 0 / 300% 100% no-repeat;
+  -webkit-tap-highlight-color: transparent;
+}
+.reel-carousel a { display: block; color: inherit; text-align: center; text-decoration: none; -webkit-touch-callout: none; }
+.reel-carousel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 14px 28px -16px rgb(0 0 0 / 0.35);
+}
+.reel-carousel .reel-views { margin: 14px 0 0; font-family: var(--font-sans); font-size: 22px; line-height: 1.1; color: #111; }
+.reel-carousel .reel-title { margin: 6px 0 0; padding: 0 8px; font-family: var(--font-sans); font-size: 15px; font-weight: 400; line-height: 1.25; color: #555; text-wrap: balance; }
+@media (max-width: 900px) {
+  .reel-carousel { --cw: clamp(120px, 38vw, 200px); }
+  .reel-carousel .reel-views { font-size: 18px; }
+  .reel-carousel .reel-title { font-size: 13px; }
+}
