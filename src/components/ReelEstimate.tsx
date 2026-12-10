@@ -33,7 +33,7 @@ export default function ReelEstimate({ selected, onSelect }: { selected: Tier['i
   return (
     <div className="bonus">
       <div className="bonus-head">
-        <h2>Reel Estimate</h2>
+        <h2>View Bonus Estimate</h2>
       </div>
       <div className="bonus-two">
         <div className="bonus-panel bonus-calc">
