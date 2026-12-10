@@ -79,16 +79,15 @@ function build(data: Data): Metric[] {
     L && tday(L.date) > tday(followers[followers.length - 1][0]) ? [...followers, [L.date, L.followers]] : followers
   const days = L?.last28Views ? 28 : 30
   const recent = L?.last28Views ?? views.slice(-30).reduce((t, r) => t + r[1], 0)
-  const gained = follows[follows.length - 1][1] - follows[0][1]
   const months = data.monthly.map((m) => ({ name: MONTHS[Number(m.month.slice(5)) - 1], views: m.views }))
   const monthlyAvg = months.reduce((t, m) => t + m.views, 0) / months.length
 
   return [
     { label: 'Lifetime views', value: L ? full(L.lifetimeViews) : data.lifetimeLabel || full(running), sub: 'since ' + since, unit: 'daily views', points: lifetime },
     {
-      label: 'Followers growth',
-      value: (gained >= 0 ? '+' : '−') + full(Math.abs(gained)),
-      sub: 'since ' + since,
+      label: 'Total followers',
+      value: full(follows[follows.length - 1][1]),
+      sub: '',
       unit: 'followers',
       points: follows.map(([d, v]) => ({ label: day(d), t: tday(d), value: v })),
     },
