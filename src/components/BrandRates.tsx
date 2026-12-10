@@ -1,9 +1,9 @@
 /** Brand rates: four equal cards in one row, each a name, a price, one line and one tag. */
-const TIERS = [
+const TIERS: { name: string; price: string; per: string; line?: string; tag: string; featured?: boolean; quiet?: boolean }[] = [
   { name: 'Brand partnership', price: '$750', per: 'Reel', line: 'Collab post to my followers', tag: '+ view bonus', featured: true },
   { name: 'Trial Reel', price: '$450', per: 'Reel', line: 'Non-followers first, my feed after 72 hours', tag: '+ view bonus' },
-  { name: 'A/B test', price: '$950', per: '3 trial Reels', line: 'Test 3 hooks, the winner goes to my feed', tag: 'Save $400' },
-  { name: 'UGC', price: '$250', per: 'video', line: 'For your ads, not posted on my feed', tag: 'No view bonus', quiet: true },
+  { name: 'A/B test', price: '$950', per: '3 trial Reels', line: 'Test 3 hooks, the winner goes to my feed', tag: '$317 per Reel' },
+  { name: 'UGC', price: '$250', per: 'video', tag: 'No view bonus', quiet: true },
 ]
 
 export default function BrandRates() {
@@ -16,7 +16,7 @@ export default function BrandRates() {
             <strong>{t.price}</strong>
             <span>/ {t.per}</span>
           </div>
-          <p className="rates-line">{t.line}</p>
+          {t.line && <p className="rates-line">{t.line}</p>}
           <span className={`rates-tag ${t.quiet ? 'is-quiet' : ''}`}>{t.tag}</span>
         </article>
       ))}
