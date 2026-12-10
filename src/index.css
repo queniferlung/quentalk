@@ -524,3 +524,4 @@ html.section-swap body { touch-action: pinch-zoom; }
   .bonus-two { grid-template-columns: 1fr; }
 }
 .aud-note { margin-left: 8px; letter-spacing: 0; text-transform: none; color: #999; }
+.rates-each { align-self: flex-start; margin-top: 10px; }
