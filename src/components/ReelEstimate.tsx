@@ -32,11 +32,9 @@ export default function ReelEstimate({ selected, onSelect }: { selected: Tier['i
 
   return (
     <div className="bonus">
-      <div className="bonus-head">
-        <h2>View Bonus Estimate</h2>
-      </div>
       <div className="bonus-two">
         <div className="bonus-panel bonus-calc">
+          <h3 className="bonus-title">View Bonus Estimate</h3>
           {/* the same choice as the rate cards above: changing either changes both */}
           <label htmlFor="est-tier">Tier</label>
           <select id="est-tier" value={selected} onChange={(e) => onSelect(e.target.value as Tier['id'])}>
