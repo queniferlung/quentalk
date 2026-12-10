@@ -474,3 +474,7 @@ html.section-swap body { touch-action: pinch-zoom; }
   .rates-card.is-outlined { border-width: 2.5px; }
   .rates-badge { padding: 3px 10px; font-size: 11px; }
 }
+/* Tags at the foot of each card: the price note and the number of revisions */
+.rates-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.rates-tags .rates-tag { margin-top: 0; }
+.rates-tag.is-dark { color: #fff; background: #111; border-color: #111; }

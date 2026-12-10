@@ -2,16 +2,15 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { prefersReducedMotion } from '../motion'
 
 /** Brand rates: four equal cards in one row, each a name, a price, one line and one tag. */
-const TIERS: { name: string; price: string; per: string; line?: string; tag: string; featured?: boolean; quiet?: boolean; badge?: string }[] = [
-  { name: 'Brand partnership', price: '$750', per: 'Reel', line: 'Collab post to my followers', tag: '+ view bonus', featured: true },
-  { name: 'Trial Reel', price: '$450', per: 'Reel', line: 'Non-followers first, my feed after 72 hours', tag: '+ view bonus' },
-  { name: 'A/B test', price: '$950', per: '3 trial Reels', line: 'Test 3 videos, the winner goes to my feed', tag: '$317/Reel', badge: 'Best deal' },
-  { name: 'UGC', price: '$250', per: 'video', tag: 'No view bonus', quiet: true },
+const TIERS: { name: string; price: string; per: string; line?: string; tag: string; featured?: boolean; quiet?: boolean; badge?: string; revisions: number; darkTag?: boolean }[] = [
+  { name: 'Brand partnership', price: '$750', per: 'Reel', line: 'Collab post to my followers', tag: '+ view bonus', featured: true, revisions: 2 },
+  { name: 'Trial Reel', price: '$450', per: 'Reel', line: 'Non-followers first, my feed after 72 hours', tag: '+ view bonus', revisions: 2 },
+  { name: 'A/B test', price: '$950', per: '3 trial Reels', line: 'Test 3 videos, the winner goes to my feed', tag: '$317/Reel', badge: 'Best deal', revisions: 5, darkTag: true },
+  { name: 'UGC', price: '$250', per: 'video', tag: 'No view bonus', quiet: true, revisions: 2 },
 ]
 
 /** Filters above the cards: each puts the cards in its own order (by tier name). Clicking it again goes back. */
 const FILTERS = [
-  { name: 'Best deal', order: ['A/B test', 'Brand partnership', 'Trial Reel', 'UGC'] },
   { name: 'Most reach', order: ['A/B test', 'Trial Reel', 'Brand partnership', 'UGC'] },
 ]
 
@@ -71,7 +70,10 @@ export default function BrandRates() {
               <span>/ {t.per}</span>
             </div>
             {t.line && <p className="rates-line">{t.line}</p>}
-            <span className={`rates-tag ${t.quiet ? 'is-quiet' : ''}`}>{t.tag}</span>
+            <div className="rates-tags">
+              <span className={`rates-tag ${t.quiet ? 'is-quiet' : ''} ${t.darkTag ? 'is-dark' : ''}`}>{t.tag}</span>
+              <span className="rates-tag">{t.revisions} revisions</span>
+            </div>
           </article>
         ))}
       </div>
