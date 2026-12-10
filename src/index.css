@@ -226,6 +226,10 @@ html.section-swap body { touch-action: pinch-zoom; }
   transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), translate 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 /* gentle: the old section fades as it sinks a little, the new one rises softly into place */
+/* a section taller than the screen scrolls inside itself, from the top */
+.swap-section.is-scroll { align-content: start; align-items: start; padding-top: 12svh; padding-bottom: 10svh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; }
+.swap-section.is-scroll::-webkit-scrollbar { display: none; }
+@media (max-width: 900px) { .swap-section.is-scroll { padding-top: 64px; padding-bottom: 64px; } }
 .swap-section.is-on {
   opacity: 1;
   translate: 0 0;
@@ -421,7 +425,7 @@ html.section-swap body { touch-action: pinch-zoom; }
 /* How the view bonus works + Reel estimate (ReelEstimate.tsx), laid out like the Brand Rates sheet */
 .bonus { font-family: var(--font-sans); color: #111; }
 .bonus-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-.bonus-head h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(2.4rem, 4.2vw, 4.5rem); font-weight: 400; line-height: 1; letter-spacing: -0.015em; }
+.bonus-head h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(1.8rem, 2.8vw, 2.8rem); font-weight: 400; line-height: 1; letter-spacing: -0.015em; }
 .bonus-head p { margin: 0; font-size: 14px; color: #5a5a5e; }
 .bonus-two { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
 .bonus-panel { padding: 24px; background: #fff; border: 1px solid #dddde0; border-radius: 20px; }

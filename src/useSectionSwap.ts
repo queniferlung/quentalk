@@ -13,6 +13,12 @@ export function useSectionSwap(count: number) {
     root.classList.add('section-swap')
     const HOLD = 420 // shortest time between two swaps, so one gesture moves one section
     let lastSwap = 0
+    /** A section that scrolls inside itself keeps the gesture while it can still scroll that way */
+    const canScroll = (target: EventTarget | null, dir: number) => {
+      const box = (target as Element | null)?.closest?.('.swap-section.is-scroll')
+      if (!box) return false
+      return dir > 0 ? box.scrollTop + box.clientHeight < box.scrollHeight - 2 : box.scrollTop > 2
+    }
     const go = (dir: number) => {
       const k = state.current + dir
       if (k < 0 || k >= count) return false
@@ -49,6 +55,12 @@ export function useSectionSwap(count: number) {
         }
       }
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
+      if (canScroll(e.target, e.deltaY > 0 ? 1 : -1)) {
+        lastWheel = now
+        lastAbs = abs
+        armed = false // reaching the end of the scroll takes a fresh push to change section
+        return
+      }
       e.preventDefault()
       if (!abs) return
       const quiet = now - lastWheel > 140
@@ -86,6 +98,7 @@ export function useSectionSwap(count: number) {
         if (Math.abs(dy) < 28) return
       }
       used = true
+      if (canScroll(e.target, dy < 0 ? 1 : -1)) return
       if (Date.now() - lastSwap > HOLD) go(dy < 0 ? 1 : -1)
     }
 
@@ -103,7 +116,13 @@ export function useSectionSwap(count: number) {
             : 0
       if (!dir) return
       if (k === ' ' && (tag === 'BUTTON' || tag === 'A')) return
+      const open = document.querySelector('.swap-section.is-on.is-scroll')
       e.preventDefault()
+      // in a section that scrolls inside itself, the keys scroll it until its end
+      if (open && canScroll(open.firstElementChild, dir)) {
+        open.scrollBy({ top: dir * open.clientHeight * 0.6, behavior: 'smooth' })
+        return
+      }
       go(dir)
     }
 

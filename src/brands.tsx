@@ -5,7 +5,6 @@ import AccountAnalytics from './components/AccountAnalytics'
 import Audience from './components/Audience'
 import Backdrop from './components/Backdrop'
 import BrandRates from './components/BrandRates'
-import FitToScreen from './components/FitToScreen'
 import ReelCarousel from './components/ReelCarousel'
 import ReelEstimate from './components/ReelEstimate'
 import { prefersReducedMotion } from './motion'
@@ -31,8 +30,7 @@ const section = (on: boolean) =>
 /** quenifer.com/brands: one section at a time; a small scroll, swipe or arrow key moves between them. */
 function Brands() {
   const narrow = useNarrow()
-  const SECTIONS = narrow ? 5 : 4
-  const RATES = SECTIONS - 2
+  const SECTIONS = narrow ? 4 : 3
   const at = Math.min(useSectionSwap(SECTIONS), SECTIONS - 1)
 
   /*
@@ -129,31 +127,29 @@ function Brands() {
           </section>
         )}
 
-        {/* Brand rates: the two offers in one table, across the full width */}
-        <section className={section(at === RATES)} aria-hidden={at !== RATES} inert={at !== RATES}>
-          <FitToScreen className="col-span-full mx-auto w-full max-w-[1180px] min-w-0">
-            <div className="mb-[24px] flex items-end justify-between gap-4 max-[900px]:mb-[16px]">
+        {/*
+          Brand rates, with how the view bonus works and the Reel estimate below them. Taller than the
+          screen, so this section scrolls inside itself (useSectionSwap leaves its scrolling alone).
+        */}
+        <section
+          className={`${section(at === SECTIONS - 1)} is-scroll`}
+          aria-hidden={at !== SECTIONS - 1}
+          inert={at !== SECTIONS - 1}
+        >
+          <div className="col-span-full mx-auto w-full max-w-[1180px] min-w-0">
+            <div className="mb-[28px] flex items-end justify-between gap-4 max-[900px]:mb-[20px]">
               <h2 className="font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black">
                 Brand Rates
               </h2>
-              <a
-                href="https://www.instagram.com/queniferlung/"
-                target="_blank"
-                rel="noopener"
-                className="rates-handle"
-              >
+              <a href="https://www.instagram.com/queniferlung/" target="_blank" rel="noopener" className="rates-handle">
                 @queniferlung
               </a>
             </div>
             <BrandRates />
-          </FitToScreen>
-        </section>
-
-        {/* How the view bonus works: the terms and examples, and the Reel estimate */}
-        <section className={section(at === SECTIONS - 1)} aria-hidden={at !== SECTIONS - 1} inert={at !== SECTIONS - 1}>
-          <FitToScreen className="col-span-full mx-auto w-full max-w-[1180px] min-w-0">
-            <ReelEstimate />
-          </FitToScreen>
+            <div className="mt-[64px] max-[900px]:mt-[40px]">
+              <ReelEstimate />
+            </div>
+          </div>
         </section>
       </main>
       {/* A small marker at the right edge shows which section you are on */}
