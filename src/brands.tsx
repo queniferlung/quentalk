@@ -161,7 +161,7 @@ function Brands() {
             </div>
             <BrandRates selected={tier} onSelect={setTier} />
             <div className="mt-[64px] max-[900px]:mt-[40px]">
-              <ReelEstimate selected={tier} />
+              <ReelEstimate selected={tier} onSelect={setTier} />
             </div>
           </div>
         </section>

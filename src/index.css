@@ -535,7 +535,6 @@ button.rates-card:focus-visible { outline: 2px solid #111; outline-offset: 3px; 
 .rates-card > .rates-name, .rates-card > .rates-line { display: block; }
 .rates-card.is-featured.is-outlined { border-color: #111; }
 .rates-card.is-featured .rates-tag.is-dark { color: #111; background: #fff; border-color: #fff; }
-.bonus-tier { margin: 0 0 14px !important; font-family: var(--font-serif); font-size: 26px !important; line-height: 1.1 !important; color: #111 !important; }
 .bonus-calc input:disabled { color: #aaa; }
 .bonus-examples button:disabled { cursor: default; opacity: 0.45; }
 .bonus-examples button:disabled:hover { background: none; }

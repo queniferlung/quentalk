@@ -17,7 +17,7 @@ const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US')
 /** Example view counts: clicking one puts it in the calculator; their prices follow the chosen card */
 const EXAMPLES = [25_000, 50_000, 100_000, 250_000]
 
-export default function ReelEstimate({ selected }: { selected: Tier['id'] }) {
+export default function ReelEstimate({ selected, onSelect }: { selected: Tier['id']; onSelect: (id: Tier['id']) => void }) {
   const tier = TIERS.find((t) => t.id === selected)!
   const [views, setViews] = useState('48072')
   const n = Math.max(0, parseInt(views, 10) || 0)
@@ -37,7 +37,16 @@ export default function ReelEstimate({ selected }: { selected: Tier['id'] }) {
       </div>
       <div className="bonus-two">
         <div className="bonus-panel bonus-calc">
-          <p className="bonus-tier">{tier.name}</p>
+          {/* the same choice as the rate cards above: changing either changes both */}
+          <label htmlFor="est-tier">Tier</label>
+          <select id="est-tier" value={selected} onChange={(e) => onSelect(e.target.value as Tier['id'])}>
+            {TIERS.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.name} — ${t.base}
+                {t.bonus ? ' base' : ''}
+              </option>
+            ))}
+          </select>
           <label htmlFor="est-views">Views at 30 days</label>
           <input
             id="est-views"
