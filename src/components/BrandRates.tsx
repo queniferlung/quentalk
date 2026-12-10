@@ -33,8 +33,8 @@ export default function BrandRates() {
         </tr>
         <tr>
           <th scope="row">Posted on</th>
-          <td>@queniferlung</td>
-          <td>@queniferlung, as a trial Reel</td>
+          <td>@queniferlung, as a collab post</td>
+          <td>@queniferlung, as a trial Reel, pushed to my feed after 72 hours</td>
           <td>Not posted on my feed</td>
         </tr>
         <tr>
