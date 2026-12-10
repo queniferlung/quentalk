@@ -6,8 +6,6 @@ const REACH = [
   { value: '48,072', label: 'average Reel views' },
   { value: '95%', label: 'of views from non-followers' },
   { value: '208,141', label: 'interactions, last 28 days' },
-  { value: '83%', label: 'aged 18–34' },
-  { value: '40%', label: 'in the US and Canada' },
 ]
 
 export default function BrandRates() {
