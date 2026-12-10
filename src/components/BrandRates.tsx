@@ -5,7 +5,7 @@ import { prefersReducedMotion } from '../motion'
 const TIERS: { name: string; price: string; per: string; line?: string; tag: string; featured?: boolean; quiet?: boolean; badge?: string; revisions: number; darkTag?: boolean }[] = [
   { name: 'Brand partnership', price: '$750', per: 'Reel', line: 'Collab post to my followers', tag: '+ view bonus', featured: true, revisions: 2 },
   { name: 'Trial Reel', price: '$450', per: 'Reel', line: 'Non-followers first, my feed after 72 hours', tag: '+ view bonus', revisions: 2 },
-  { name: 'A/B test', price: '$950', per: '3 trial Reels', line: 'Test 3 videos with non-followers, the winner goes to my feed', tag: '$317/Reel', badge: 'Best deal', revisions: 5, darkTag: true },
+  { name: 'A/B test', price: '$950', per: '3 trial Reels', line: 'Test 3 videos with non-followers, the winner posted on my feed after 72 hours', tag: '$317/Reel', badge: 'Best deal', revisions: 5, darkTag: true },
   { name: 'UGC', price: '$250', per: 'video', tag: 'No view bonus', quiet: true, revisions: 2 },
 ]
 
