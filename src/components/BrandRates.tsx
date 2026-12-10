@@ -1,4 +1,4 @@
-/** Brand rates: three tiers as cards (the partnership dark), the A/B package below, then the reach numbers. */
+/** Brand rates: three tiers as cards (the partnership dark), the A/B package below. */
 const TIERS = [
   {
     name: 'Brand partnership',
@@ -26,14 +26,6 @@ const TIERS = [
     posted: 'Not posted on my feed',
     get: 'A finished video for your ads and organic',
   },
-]
-
-const REACH = [
-  { value: '10,487', label: 'followers' },
-  { value: '48,072', label: 'average Reel views' },
-  { value: '1,267,765', label: 'views' },
-  { value: '208,141', label: 'interactions' },
-  { value: '95%', label: 'of views from non-followers', highlight: true },
 ]
 
 export default function BrandRates() {
@@ -80,18 +72,6 @@ export default function BrandRates() {
         </dl>
       </article>
 
-      <div className="rates-reach-head">
-        <h3>Audience &amp; reach</h3>
-        <p>Last 28 days</p>
-      </div>
-      <dl className="rates-reach">
-        {REACH.map((r) => (
-          <div key={r.label} className={r.highlight ? 'is-highlight' : ''}>
-            <dt>{r.value}</dt>
-            <dd>{r.label}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
   )
 }
