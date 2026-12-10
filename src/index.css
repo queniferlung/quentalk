@@ -382,7 +382,7 @@ html.section-swap body { touch-action: pinch-zoom; }
 .rates-price span { font-family: var(--font-sans); font-size: 15px; color: #555; }
 .rates-price small { display: block; margin-top: 8px; font-family: var(--font-sans); font-size: 15px; color: #555; }
 .rates-muted { color: #555; }
-.rates-reach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; margin: 0; }
+.rates-reach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; margin: 0; }
 .rates-reach dt { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .rates-reach dd { margin: 2px 0 0; font-size: 13px; line-height: 1.3; color: #555; }
 @media (max-width: 900px) {

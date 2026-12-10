@@ -2,9 +2,7 @@
 const REACH = [
   { value: '10,487', label: 'followers' },
   { value: '1,267,765', label: 'views, last 28 days' },
-  { value: '16,572', label: 'median Reel views' },
   { value: '48,072', label: 'average Reel views' },
-  { value: '95%', label: 'of views from non-followers' },
   { value: '208,141', label: 'interactions, last 28 days' },
 ]
 
@@ -57,7 +55,14 @@ export default function BrandRates() {
               ))}
             </dl>
           </td>
-          <td className="rates-muted">Reaches new viewers, where 95% of my views already come from</td>
+          <td>
+            <dl className="rates-reach">
+              <div>
+                <dt>95%</dt>
+                <dd>of views from non-followers</dd>
+              </div>
+            </dl>
+          </td>
           <td className="rates-muted">Priced on the video, not on my audience</td>
         </tr>
       </tbody>
