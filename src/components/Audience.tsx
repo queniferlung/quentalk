@@ -21,13 +21,6 @@ const AGE = [
   { label: '55–64', pct: 1.2 },
   { label: '65+', pct: 0.7 },
 ]
-const LANGUAGES = [
-  { label: 'English', pct: 81.3 },
-  { label: 'Spanish', pct: 4.5 },
-  { label: 'Portuguese', pct: 1.9 },
-  { label: 'Arabic', pct: 1.9 },
-  { label: 'French', pct: 1.6 },
-]
 const COUNTRIES = [
   { label: 'United States', pct: 27.0 },
   { label: 'Canada', pct: 13.0 },
@@ -121,7 +114,6 @@ function Activity() {
   const peakSlot = peakVals.indexOf(hi)
   return (
     <div className="aud-block">
-      <h3 className="aud-h">When followers are online</h3>
       <div className="aud-heat" role="img" aria-label={`Busiest: ${DAY_NAMES[peakDay]} ${SLOT_NAMES[peakSlot]}, ${hi.toLocaleString('en-US')} followers online`}>
         <span />
         {SLOTS.map((s) => (
@@ -144,13 +136,13 @@ function Activity() {
         ])}
       </div>
       <p className="aud-peak">
-        Busiest <b>{DAY_NAMES[peakDay]} {SLOT_NAMES[peakSlot]}</b>, {hi.toLocaleString('en-US')} online. Mornings lead every day.
+        Busiest <b>{DAY_NAMES[peakDay]} {SLOT_NAMES[peakSlot]}</b>
       </p>
     </div>
   )
 }
 
-const TABS = ['Audience', 'Location', 'Activity'] as const
+const TABS = ['Audience', 'Location', "Followers' active times"] as const
 
 /** Audience insights: four headline numbers, then one tab at a time. */
 export default function Audience() {
@@ -175,13 +167,10 @@ export default function Audience() {
       </div>
       <div className="aud-panel" role="tabpanel" aria-label={tab}>
         {tab === 'Audience' && (
-          <div className="aud-cols">
-            <div>
-              <SplitBar title="Gender" parts={GENDER} />
-              <SplitBar title="Age" parts={AGE} order={[1, 2, 3]} />
-            </div>
-            <Ranked title="Languages" rows={LANGUAGES} />
-          </div>
+          <>
+            <SplitBar title="Gender" parts={GENDER} />
+            <SplitBar title="Age" parts={AGE} order={[1, 2, 3]} />
+          </>
         )}
         {tab === 'Location' && (
           <div className="aud-cols">
@@ -189,7 +178,7 @@ export default function Audience() {
             <Ranked title="Cities" rows={CITIES} />
           </div>
         )}
-        {tab === 'Activity' && <Activity />}
+        {tab === "Followers' active times" && <Activity />}
       </div>
     </div>
   )

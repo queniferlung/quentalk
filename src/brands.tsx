@@ -27,7 +27,7 @@ const section = (on: boolean) =>
 /** quenifer.com/brands: one section at a time; a small scroll, swipe or arrow key moves between them. */
 function Brands() {
   const narrow = useNarrow()
-  const SECTIONS = narrow ? 3 : 2
+  const SECTIONS = narrow ? 4 : 3
   const at = Math.min(useSectionSwap(SECTIONS), SECTIONS - 1)
   return (
     <>
@@ -65,12 +65,21 @@ function Brands() {
           {!narrow && <Audience />}
         </section>
 
-        {/* 3 (phones only): the audience insights */}
+        {/* Phones only: the audience insights get their own section */}
         {narrow && (
           <section className={section(at === 2)} aria-hidden={at !== 2} inert={at !== 2}>
             <Audience />
           </section>
         )}
+
+        {/* Brand rates (title only for now) */}
+        <section className={section(at === SECTIONS - 1)} aria-hidden={at !== SECTIONS - 1} inert={at !== SECTIONS - 1}>
+          <div className="min-w-0 self-start pt-[20svh] max-[900px]:pt-0 max-[900px]:self-center">
+            <h2 className="font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:text-center">
+              Brand Rates
+            </h2>
+          </div>
+        </section>
       </main>
       {/* A small marker at the right edge shows which section you are on */}
       <div aria-hidden className="swap-dot">
