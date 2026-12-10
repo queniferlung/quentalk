@@ -312,10 +312,11 @@ html.section-swap body { touch-action: pinch-zoom; }
 /* Audience insights beside the analytics (Audience.tsx): plain type and hairlines, no boxes */
 .aud { width: min(100%, 640px); justify-self: end; font-family: var(--font-sans); color: #111; }
 .aud-range { margin: 0 0 14px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #777; }
-.aud-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding-bottom: 26px; border-bottom: 1px solid rgb(0 0 0 / 0.12); }
+.aud-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; }
+.aud-range-below { margin-top: 8px; padding-top: 22px; border-top: 1px solid rgb(0 0 0 / 0.12); }
 .aud-kpis dt { font-family: var(--font-serif); font-size: clamp(2rem, 3.1vw, 3.2rem); line-height: 1; letter-spacing: -0.01em; }
 .aud-kpis dd { margin: 8px 0 0; font-size: 13.5px; line-height: 1.3; color: #555; }
-.aud-tabs { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 20px 0 22px; }
+.aud-tabs { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0 0 22px; }
 .aud-tabs button {
   padding: 0 0 6px;
   font: inherit;
@@ -330,7 +331,7 @@ html.section-swap body { touch-action: pinch-zoom; }
 .aud-tabs button:hover { color: #111; }
 .aud-tabs button[aria-selected='true'] { color: #111; border-bottom-color: #111; }
 .aud-tabs button:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
-.aud-panel { min-height: 262px; animation: aud-in 0.35s ease both; }
+.aud-panel { min-height: 236px; animation: aud-in 0.35s ease both; }
 @keyframes aud-in { from { opacity: 0; transform: translateY(4px); } }
 .aud-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .aud-block + .aud-block { margin-top: 26px; }
@@ -359,10 +360,10 @@ html.section-swap body { touch-action: pinch-zoom; }
 }
 @media (max-width: 900px) {
   .aud { justify-self: center; }
-  .aud-kpis { padding-bottom: 18px; }
+  .aud-range-below { padding-top: 16px; }
   .aud-kpis dt { font-size: 30px; }
   .aud-kpis dd { font-size: 12.5px; }
-  .aud-tabs { margin: 14px 0 16px; }
+  .aud-tabs { margin: 0 0 16px; }
   .aud-cols { gap: 24px; }
   .aud-rank li { font-size: 13.5px; padding: 5px 0 7px; }
   .aud-panel { min-height: 230px; }

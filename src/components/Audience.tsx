@@ -144,20 +144,11 @@ function Activity() {
 
 const TABS = ['Location', 'Audience', "Followers' active times"] as const
 
-/** Audience insights: four headline numbers, then one tab at a time. */
+/** Audience insights: one tab at a time, then four headline numbers below. */
 export default function Audience() {
   const [tab, setTab] = useState<(typeof TABS)[number]>(TABS[0])
   return (
     <div className="aud">
-      <p className="aud-range">Last 28 days</p>
-      <dl className="aud-kpis">
-        {KPIS.map((k) => (
-          <div key={k.label}>
-            <dt>{k.value}</dt>
-            <dd>{k.label}</dd>
-          </div>
-        ))}
-      </dl>
       <div className="aud-tabs" role="tablist" aria-label="Audience details">
         {TABS.map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>
@@ -180,6 +171,15 @@ export default function Audience() {
         )}
         {tab === "Followers' active times" && <Activity />}
       </div>
+      <p className="aud-range aud-range-below">Last 28 days</p>
+      <dl className="aud-kpis">
+        {KPIS.map((k) => (
+          <div key={k.label}>
+            <dt>{k.value}</dt>
+            <dd>{k.label}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }
