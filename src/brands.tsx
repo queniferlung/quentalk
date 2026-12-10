@@ -5,6 +5,7 @@ import AccountAnalytics from './components/AccountAnalytics'
 import Audience from './components/Audience'
 import Backdrop from './components/Backdrop'
 import BrandRates from './components/BrandRates'
+import FitToScreen from './components/FitToScreen'
 import ReelCarousel from './components/ReelCarousel'
 import ReelEstimate from './components/ReelEstimate'
 import { useSectionSwap } from './useSectionSwap'
@@ -77,12 +78,22 @@ function Brands() {
 
         {/* Brand rates: the two offers in one table, across the full width */}
         <section className={section(at === RATES)} aria-hidden={at !== RATES} inert={at !== RATES}>
-          <div className="col-span-full min-w-0">
-            <h2 className="mb-[34px] font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[20px] max-[900px]:text-center">
-              Brand Rates
-            </h2>
+          <FitToScreen className="col-span-full mx-auto w-full max-w-[1180px] min-w-0">
+            <div className="mb-[24px] flex items-end justify-between gap-4 max-[900px]:mb-[16px]">
+              <h2 className="font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black">
+                Brand Rates
+              </h2>
+              <a
+                href="https://www.instagram.com/queniferlung/"
+                target="_blank"
+                rel="noopener"
+                className="rates-handle"
+              >
+                <i aria-hidden /> @queniferlung
+              </a>
+            </div>
             <BrandRates />
-          </div>
+          </FitToScreen>
         </section>
 
         {/* Estimate a Reel: the view bonus terms on the left, the calculator on the right */}
