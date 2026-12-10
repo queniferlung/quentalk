@@ -35,13 +35,13 @@ export default function BrandRates() {
         <tr>
           <th scope="row">Posted on</th>
           <td>@queniferlung, as a collab post</td>
-          <td>@queniferlung, as a trial Reel, pushed to my feed after 72 hours</td>
+          <td>@queniferlung, as a trial Reel, pushed to my feed after 72 hours with you added as a collaborator</td>
           <td>Not posted on my feed</td>
         </tr>
         <tr>
           <th scope="row">You get</th>
           <td>A Reel to my audience</td>
-          <td>A Reel shown to non-followers first</td>
+          <td>A Reel shown to non-followers first, then my audience</td>
           <td>A finished vertical video for your own ads and organic</td>
         </tr>
         <tr>
