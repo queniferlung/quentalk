@@ -372,7 +372,6 @@ html.section-swap body { touch-action: pinch-zoom; }
 /* Brand rates (BrandRates.tsx): tier cards, then the A/B package */
 .rates { font-family: var(--font-sans); color: #111; }
 .rates-handle { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; font-family: var(--font-sans); font-size: 14px; color: #111; white-space: nowrap; text-decoration: none; background: #fff; border: 1px solid #dddde0; border-radius: 999px; }
-.rates-handle i { width: 7px; height: 7px; border-radius: 50%; background: #111; }
 .rates-handle:hover { border-color: #111; }
 .rates-grid { display: grid; grid-template-columns: 1.08fr 1fr 1fr; gap: 14px; }
 .rates-card { display: flex; flex-direction: column; padding: 22px 22px 20px; background: #fff; border: 1px solid #dddde0; border-radius: 20px; }

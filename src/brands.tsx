@@ -89,7 +89,7 @@ function Brands() {
                 rel="noopener"
                 className="rates-handle"
               >
-                <i aria-hidden /> @queniferlung
+                @queniferlung
               </a>
             </div>
             <BrandRates />
