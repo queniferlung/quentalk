@@ -33,6 +33,35 @@ function Brands() {
   const SECTIONS = narrow ? 4 : 3
   const at = Math.min(useSectionSwap(SECTIONS), SECTIONS - 1)
 
+  /*
+   * Side by side layout: the first section's Export PDF sits level with the bottom of the front reel's
+   * title ("The duality of human nature"), measured once the carousel has laid out, and again on resize.
+   */
+  const firstExport = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    const button = firstExport.current
+    if (!button) return
+    const place = () => {
+      button.style.position = ''
+      button.style.top = ''
+      if (narrow) return
+      const title = document.querySelector('.reel-carousel > li .reel-title')
+      const box = button.offsetParent
+      if (!title || !box) return
+      const bottom = title.getBoundingClientRect().bottom - box.getBoundingClientRect().top
+      button.style.position = 'absolute'
+      button.style.top = `${bottom - button.offsetHeight}px`
+    }
+    place()
+    const timer = window.setTimeout(place, 300)
+    document.fonts?.ready.then(place)
+    window.addEventListener('resize', place)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('resize', place)
+    }
+  }, [narrow])
+
   // The rate card chosen in Brand Rates; the Reel estimate below follows it
   const [tier, setTier] = useState<Tier['id']>('partnership')
 
@@ -120,7 +149,7 @@ function Brands() {
             </a>
             {/* the same export as the corner button on the later sections */}
             <div className="mt-[22px]">
-              <button type="button" className="export-inline" onClick={() => setPrinting(true)}>
+              <button ref={firstExport} type="button" className="export-inline" onClick={() => setPrinting(true)}>
                 Export PDF
               </button>
             </div>
@@ -131,7 +160,7 @@ function Brands() {
         {/* 2. Account analytics: the Instagram stats and graph on the left, audience insights on the right */}
         <section className={section(at === 1)} aria-hidden={at !== 1} inert={at !== 1}>
           <div ref={analytics} className="relative z-10 min-w-0">
-            <h2 className="mb-[28px] w-fit font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[18px] max-[900px]:text-center">
+            <h2 className="relative -top-[32px] mb-[28px] w-fit font-serif max-[900px]:top-0 text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[18px] max-[900px]:text-center">
               Account Analytics
             </h2>
             <AccountAnalytics shown={at === 1} printing={printing} />
