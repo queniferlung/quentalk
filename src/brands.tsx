@@ -1,4 +1,4 @@
-import { StrictMode, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+import { StrictMode, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import AccountAnalytics from './components/AccountAnalytics'
@@ -32,6 +32,20 @@ function Brands() {
   const narrow = useNarrow()
   const SECTIONS = narrow ? 4 : 3
   const at = Math.min(useSectionSwap(SECTIONS), SECTIONS - 1)
+
+  // Export: lay out section 2 onwards for print (every tab, final numbers), open the print dialog
+  // (where "Save as PDF" makes the file), then put the page back
+  const [printing, setPrinting] = useState(false)
+  useEffect(() => {
+    if (!printing) return
+    const done = () => setPrinting(false)
+    window.addEventListener('afterprint', done)
+    const timer = window.setTimeout(() => window.print(), 50) // once the print layout has rendered
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('afterprint', done)
+    }
+  }, [printing])
 
   /*
    * The first time section 2 opens (side by side layout only): the analytics fade in at the middle
@@ -83,7 +97,7 @@ function Brands() {
   return (
     <>
       <Backdrop />
-      <main>
+      <main className={printing ? 'is-printing' : ''}>
         {/* 1. Heading on the left, the QuenTalk reels carousel on the right */}
         <section className={section(at === 0)} aria-hidden={at !== 0} inert={at !== 0}>
           {/* Heading and byline sit a little above the carousel's middle */}
@@ -111,11 +125,11 @@ function Brands() {
             <h2 className="mb-[28px] w-fit font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[18px] max-[900px]:text-center">
               Account Analytics
             </h2>
-            <AccountAnalytics shown={at === 1} />
+            <AccountAnalytics shown={at === 1} printing={printing} />
           </div>
           {!narrow && (
             <div ref={audience} className="flex min-w-0 justify-end">
-              <Audience />
+              <Audience printAll={printing} />
             </div>
           )}
         </section>
@@ -153,6 +167,16 @@ function Brands() {
         </section>
       </main>
       {/* A small marker at the right edge shows which section you are on */}
+      {/* Export to PDF, top right, from section 2 onwards */}
+      <button
+        type="button"
+        className={`export-btn ${at >= 1 ? 'is-on' : ''}`}
+        onClick={() => setPrinting(true)}
+        tabIndex={at >= 1 ? 0 : -1}
+        aria-hidden={at < 1}
+      >
+        Export PDF
+      </button>
       <div aria-hidden className="swap-dot">
         <span style={{ transform: `translateY(${(at / (SECTIONS - 1)) * 62}px)` }} />
       </div>

@@ -7,10 +7,10 @@ const KPIS = [
   { value: '+1,573', label: 'new followers' },
   { value: '7,461', label: 'profile visits' },
 ]
+/** Among the 70% of followers whose gender Instagram has recorded */
 const GENDER = [
-  { label: 'Female', pct: 40.1 },
-  { label: 'Male', pct: 29.7 },
-  { label: 'Not recorded', pct: 30.2, quiet: true },
+  { label: 'Female', pct: 57.4 },
+  { label: 'Male', pct: 42.6 },
 ]
 const AGE = [
   { label: '13–17', pct: 2.2 },
@@ -56,7 +56,7 @@ type Part = { label: string; pct: number; quiet?: boolean }
 const PIE_SHADES = ['#111', '#6b6b6b', '#a8a8a8', '#d4d4d4']
 
 /** A pie chart with its key underneath. `order` picks the parts named one by one; the rest share one "Other" slice. */
-function Pie({ title, parts, order }: { title: string; parts: Part[]; order?: number[] }) {
+function Pie({ title, note, parts, order }: { title: string; note?: string; parts: Part[]; order?: number[] }) {
   const named = order ?? parts.map((_, i) => i)
   const rest = parts.filter((_, i) => !named.includes(i))
   const slices: Part[] = named.map((i) => parts[i])
@@ -74,7 +74,10 @@ function Pie({ title, parts, order }: { title: string; parts: Part[]; order?: nu
   })
   return (
     <div className="aud-block">
-      <h3 className="aud-h">{title}</h3>
+      <h3 className="aud-h">
+        {title}
+        {note && <span className="aud-note">{note}</span>}
+      </h3>
       <svg
         className="aud-pie"
         viewBox="0 0 100 100"
@@ -152,7 +155,8 @@ function Activity() {
 const TABS = ['Location', 'Audience', "Followers' active times"] as const
 
 /** Audience insights: one tab at a time, then four headline numbers below. */
-export default function Audience() {
+/** `printAll`: the PDF export is being made, so every tab is shown, one after another */
+export default function Audience({ printAll = false }: { printAll?: boolean }) {
   const [tab, setTab] = useState<(typeof TABS)[number]>(TABS[0])
   return (
     <div className="aud">
@@ -163,21 +167,24 @@ export default function Audience() {
           </button>
         ))}
       </div>
-      <div className="aud-panel" role="tabpanel" aria-label={tab}>
-        {tab === 'Audience' && (
-          <div className="aud-cols">
-            <Pie title="Gender" parts={GENDER} />
-            <Pie title="Age" parts={AGE} order={[1, 2, 3]} />
-          </div>
-        )}
-        {tab === 'Location' && (
-          <div className="aud-cols">
-            <Ranked title="Countries" rows={COUNTRIES} />
-            <Ranked title="Cities" rows={CITIES} />
-          </div>
-        )}
-        {tab === "Followers' active times" && <Activity />}
-      </div>
+      {(printAll ? TABS : [tab]).map((t) => (
+        <div key={t} className="aud-panel" role="tabpanel" aria-label={t}>
+          {printAll && <h3 className="aud-print-title">{t}</h3>}
+          {t === 'Audience' && (
+            <div className="aud-cols">
+              <Pie title="Gender" note="70% reporting" parts={GENDER} />
+              <Pie title="Age" parts={AGE} order={[1, 2, 3]} />
+            </div>
+          )}
+          {t === 'Location' && (
+            <div className="aud-cols">
+              <Ranked title="Countries" rows={COUNTRIES} />
+              <Ranked title="Cities" rows={CITIES} />
+            </div>
+          )}
+          {t === "Followers' active times" && <Activity />}
+        </div>
+      ))}
       <p className="aud-range aud-range-below">Last 28 days</p>
       <dl className="aud-kpis">
         {KPIS.map((k) => (

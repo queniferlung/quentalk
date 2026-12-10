@@ -111,7 +111,7 @@ function build(data: Data): Metric[] {
 }
 
 /** A tile's number counts up from 0 the first time the section is shown. */
-function CountUp({ text, run, delay }: { text: string; run: boolean; delay: number }) {
+function CountUp({ text, run, delay, instant }: { text: string; run: boolean; delay: number; instant?: boolean }) {
   const m = text.match(/^(\D*)([\d,]+)$/)
   const target = m ? parseInt(m[2].replace(/,/g, ''), 10) : 0
   const animate = !!m && !prefersReducedMotion()
@@ -136,10 +136,11 @@ function CountUp({ text, run, delay }: { text: string; run: boolean; delay: numb
     // Runs once, when the section is first shown
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [run])
-  return <>{shown}</>
+  return <>{instant ? text : shown}</>
 }
 
-export default function AccountAnalytics({ shown }: { shown: boolean }) {
+/** `printing`: the PDF export is being made, so the numbers show their final values */
+export default function AccountAnalytics({ shown, printing = false }: { shown: boolean; printing?: boolean }) {
   const [metrics, setMetrics] = useState<Metric[] | null>(null)
   const [failed, setFailed] = useState(false)
   const [current, setCurrent] = useState(0)
@@ -289,7 +290,7 @@ export default function AccountAnalytics({ shown }: { shown: boolean }) {
           >
             <span className="analytics-tile-label">{m.label}</span>
             <span className="analytics-tile-value">
-              <CountUp text={m.value} run={seen} delay={i * 120} />
+              <CountUp text={m.value} run={seen} delay={i * 120} instant={printing} />
             </span>
             <span className="analytics-tile-sub">{m.sub || ' '}</span>
           </button>
