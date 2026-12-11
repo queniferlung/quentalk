@@ -485,6 +485,7 @@ html.section-swap body { touch-action: pinch-zoom; }
   font-family: var(--font-sans);
   font-size: 14px;
   color: #111;
+  text-decoration: none;
   cursor: pointer;
   background: #fff;
   border: 1px solid #dddde0;
@@ -538,7 +539,7 @@ html.section-swap body { touch-action: pinch-zoom; }
 .bonus-examples button:disabled { cursor: default; opacity: 0.45; }
 .bonus-examples button:disabled:hover { background: none; }
 /* Export PDF under the byline on the first section */
-.export-inline { padding: 8px 16px; font-family: var(--font-sans); font-size: 14px; color: #111; cursor: pointer; background: #fff; border: 1px solid #dddde0; border-radius: 999px; transition: border-color 0.2s; }
+.export-inline { display: inline-block; text-decoration: none; padding: 8px 16px; font-family: var(--font-sans); font-size: 14px; color: #111; cursor: pointer; background: #fff; border: 1px solid #dddde0; border-radius: 999px; transition: border-color 0.2s; }
 .export-inline:hover { border-color: #111; }
 .export-inline:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
 @media (max-width: 900px) { .export-inline { padding: 6px 12px; font-size: 12px; } }
@@ -555,7 +556,3 @@ html.section-swap body { touch-action: pinch-zoom; }
 .rates-contact a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 900px) { .rates-contact { margin-top: 32px; font-size: 13px; } }
 /* While the PDF is being made: every audience tab is shown under its own title, the tab buttons hidden */
-main.is-printing .aud-print-title { display: block; margin: 0 0 10px; font-size: 15px; font-weight: 700; }
-main.is-printing .aud-panel + .aud-panel { margin-top: 18px; }
-main.is-printing .aud-panel { min-height: 0; }
-.export-btn:disabled, .export-inline:disabled { cursor: progress; opacity: 0.6; }

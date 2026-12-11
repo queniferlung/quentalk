@@ -37,7 +37,7 @@ function Brands() {
    * Side by side layout: the first section's Export PDF sits level with the bottom of the front reel's
    * title ("The duality of human nature"), measured once the carousel has laid out, and again on resize.
    */
-  const firstExport = useRef<HTMLButtonElement>(null)
+  const firstExport = useRef<HTMLAnchorElement>(null)
   useEffect(() => {
     const button = firstExport.current
     if (!button) return
@@ -65,30 +65,8 @@ function Brands() {
   // The rate card chosen in Brand Rates; the Reel estimate below follows it
   const [tier, setTier] = useState<Tier['id']>('partnership')
 
-  // Export: a PDF of section 2 onwards, each page a screenshot of that screen (numbers at their final
-  // values), downloaded; then the page is put back. If that fails, the print dialog opens instead.
-  const [printing, setPrinting] = useState(false)
-  useEffect(() => {
-    if (!printing) return
-    let cancelled = false
-    const run = async () => {
-      await document.fonts?.ready
-      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))) // the export layout has rendered
-      const screens = [...document.querySelectorAll<HTMLElement>('main [data-pdf-screen]')]
-      try {
-        const { exportPdf } = await import('./exportPdf')
-        await exportPdf(screens, 'queniferlung-brand-rates.pdf')
-      } catch (err) {
-        console.error('PDF export failed, opening the print dialog instead', err)
-        if (!cancelled) window.print()
-      }
-      if (!cancelled) setPrinting(false)
-    }
-    run()
-    return () => {
-      cancelled = true
-    }
-  }, [printing])
+  // Export PDF downloads the prepared deck (public/brands/), the same file from either button
+  const PDF = '/brands/queniferlung-brand-partnerships.pdf'
 
   /*
    * The first time section 2 opens (side by side layout only): the analytics fade in at the middle
@@ -140,7 +118,7 @@ function Brands() {
   return (
     <>
       <Backdrop />
-      <main className={printing ? 'is-printing' : ''}>
+      <main>
         {/* 1. Heading on the left, the QuenTalk reels carousel on the right */}
         <section className={section(at === 0)} aria-hidden={at !== 0} inert={at !== 0}>
           {/* Heading and byline sit a little above the carousel's middle */}
@@ -160,21 +138,21 @@ function Brands() {
             </a>
             {/* the same export as the corner button on the later sections */}
             <div className="mt-[22px]">
-              <button ref={firstExport} type="button" className="export-inline" onClick={() => setPrinting(true)} disabled={printing}>
-                {printing ? 'Exporting…' : 'Export PDF'}
-              </button>
+              <a ref={firstExport} className="export-inline" href={PDF} download>
+                Export PDF
+              </a>
             </div>
           </div>
           <ReelCarousel />
         </section>
 
         {/* 2. Account analytics: the Instagram stats and graph on the left, audience insights on the right */}
-        <section data-pdf-screen className={section(at === 1)} aria-hidden={at !== 1} inert={at !== 1}>
+        <section className={section(at === 1)} aria-hidden={at !== 1} inert={at !== 1}>
           <div ref={analytics} className="relative z-10 min-w-0">
             <h2 className="relative -top-[32px] mb-[28px] w-fit font-serif max-[900px]:top-0 text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[18px] max-[900px]:text-center">
               Account Analytics
             </h2>
-            <AccountAnalytics shown={at === 1} printing={printing} />
+            <AccountAnalytics shown={at === 1} />
           </div>
           {!narrow && (
             <div ref={audience} className="flex min-w-0 justify-end">
@@ -185,7 +163,7 @@ function Brands() {
 
         {/* Phones only: the audience insights get their own section */}
         {narrow && (
-          <section data-pdf-screen className={section(at === 2)} aria-hidden={at !== 2} inert={at !== 2}>
+          <section className={section(at === 2)} aria-hidden={at !== 2} inert={at !== 2}>
             <Audience />
           </section>
         )}
@@ -195,7 +173,6 @@ function Brands() {
           screen, so this section scrolls inside itself (useSectionSwap leaves its scrolling alone).
         */}
         <section
-          data-pdf-screen
           className={`${section(at === SECTIONS - 1)} is-scroll`}
           aria-hidden={at !== SECTIONS - 1}
           inert={at !== SECTIONS - 1}
@@ -220,16 +197,15 @@ function Brands() {
       </main>
       {/* A small marker at the right edge shows which section you are on */}
       {/* Export to PDF, top right, from section 2 onwards */}
-      <button
-        type="button"
+      <a
         className={`export-btn ${at >= 1 ? 'is-on' : ''}`}
-        onClick={() => setPrinting(true)}
-        disabled={printing}
+        href={PDF}
+        download
         tabIndex={at >= 1 ? 0 : -1}
         aria-hidden={at < 1}
       >
-        {printing ? 'Exporting…' : 'Export PDF'}
-      </button>
+        Export PDF
+      </a>
       <div aria-hidden className="swap-dot">
         <span style={{ transform: `translateY(${(at / (SECTIONS - 1)) * 62}px)` }} />
       </div>
