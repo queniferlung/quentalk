@@ -9,7 +9,8 @@
  *   3. Audience + Followers' active times tabs, close-ups, laid side by side (audience.js)
  *   4. Brand Rates          full screen (the estimate below the cards hidden)
  *   5. View Bonus Estimate  close-up with the contact line, centred (estimate.js)
- * then makes them one landscape PDF in public/brands/, where both Export PDF buttons point.
+ * then makes them one landscape PDF in public/brands/. Visitors' exports are drawn live in the browser
+ * (src/deck/); this file is their fallback, and its page 1 is their cover (public/brands/deck-cover.jpg).
  * Deploy as usual afterwards (commit + push).
  *
  *   npm run deck                     from the live site
@@ -120,4 +121,6 @@ jxa('estimate.js', out, out); jxa('to8.js', join(out, '5-view-bonus-estimate.png
 const pages = ['1-brand-partnerships', '2-account-analytics', '3-audience', '4-brand-rates', '5-view-bonus-estimate'].map((p) => join(out, `${p}.png`))
 console.log(jxa('pdf.js', join(out, 'deck.pdf'), ...pages))
 copyFileSync(join(out, 'deck.pdf'), PDF)
+// page 1 is also the cover of the deck drawn in the browser on export (src/deck/exportDeck.ts)
+execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '90', '-z', '1440', '2560', pages[0], '--out', join(ROOT, 'public', 'brands', 'deck-cover.jpg')], { stdio: 'ignore' })
 console.log(`PDF: ${PDF}\npages: ${out}`)

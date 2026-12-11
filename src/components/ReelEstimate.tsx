@@ -17,9 +17,17 @@ const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US')
 /** Example view counts: clicking one puts it in the calculator; their prices follow the chosen card */
 const EXAMPLES = [25_000, 50_000, 100_000, 250_000]
 
-export default function ReelEstimate({ selected, onSelect }: { selected: Tier['id']; onSelect: (id: Tier['id']) => void }) {
+export default function ReelEstimate({
+  selected,
+  onSelect,
+  initialViews = '48072',
+}: {
+  selected: Tier['id']
+  onSelect: (id: Tier['id']) => void
+  initialViews?: string
+}) {
   const tier = TIERS.find((t) => t.id === selected)!
-  const [views, setViews] = useState('48072')
+  const [views, setViews] = useState(initialViews)
   const n = Math.max(0, parseInt(views, 10) || 0)
   const bonus = bonusOf(n)
   const breakdown = !tier.bonus

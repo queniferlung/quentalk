@@ -556,3 +556,8 @@ html.section-swap body { touch-action: pinch-zoom; }
 .rates-contact a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 900px) { .rates-contact { margin-top: 32px; font-size: 13px; } }
 /* While the PDF is being made: every audience tab is shown under its own title, the tab buttons hidden */
+/* Deck mode (/brands/?deck=1, the PDF export's hidden copy): every section laid out, nothing moving */
+html.is-deck *, html.is-deck *::before, html.is-deck *::after { transition: none !important; animation: none !important; }
+html.is-deck .swap-section { opacity: 1 !important; translate: none !important; visibility: visible !important; }
+html.is-deck .export-btn, html.is-deck .export-inline, html.is-deck .swap-dot { visibility: hidden !important; }
+.export-btn[aria-busy='true'], .export-inline[aria-busy='true'] { cursor: progress; opacity: 0.6; }

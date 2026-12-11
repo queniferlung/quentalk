@@ -10,6 +10,16 @@ import ReelEstimate from './components/ReelEstimate'
 import { prefersReducedMotion } from './motion'
 import { useSectionSwap } from './useSectionSwap'
 
+/**
+ * Deck mode (/brands/?deck=1): the hidden copy the PDF export paints from. Every section laid out at
+ * once, final numbers, no animation; the visitor's tier and views come in the address.
+ */
+const params = new URLSearchParams(window.location.search)
+const DECK = params.has('deck')
+if (DECK) document.documentElement.classList.add('is-deck')
+const TIER_IDS = ['partnership', 'trial', 'ab', 'ugc'] as const
+const startTier = (TIER_IDS as readonly string[]).includes(params.get('tier') ?? '') ? (params.get('tier') as Tier['id']) : 'partnership'
+
 /** Phones and narrow tablets: the audience insights get a section of their own, below the analytics */
 const narrowQuery = window.matchMedia('(max-width: 900px)')
 const useNarrow = () =>
@@ -63,10 +73,38 @@ function Brands() {
   }, [narrow])
 
   // The rate card chosen in Brand Rates; the Reel estimate below follows it
-  const [tier, setTier] = useState<Tier['id']>('partnership')
+  const [tier, setTier] = useState<Tier['id']>(startTier)
 
-  // Export PDF downloads the prepared deck (public/brands/), the same file from either button
+  /*
+   * Export PDF: the deck is drawn in the browser from the live page (src/deck/), with the tier and
+   * views chosen in the estimate, and downloaded. The link's own file, the last prepared deck, is
+   * the fallback if that fails.
+   */
   const PDF = '/brands/queniferlung-brand-partnerships.pdf'
+  const [exporting, setExporting] = useState(false)
+  const exportPdf = async (e: React.MouseEvent) => {
+    e.preventDefault()
+    if (exporting) return
+    setExporting(true)
+    try {
+      const views = document.querySelector<HTMLInputElement>('#est-views')?.value ?? ''
+      const { exportDeck } = await import('./deck/exportDeck')
+      const blob = await exportDeck({ tier, views })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'queniferlung-brand-partnerships.pdf'
+      document.body.append(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(url), 30000)
+    } catch (err) {
+      console.error('PDF export failed; downloading the prepared deck instead', err)
+      window.location.href = PDF
+    } finally {
+      setExporting(false)
+    }
+  }
 
   /*
    * The first time section 2 opens (side by side layout only): the analytics fade in at the middle
@@ -78,7 +116,7 @@ function Brands() {
   useLayoutEffect(() => {
     const left = analytics.current
     const right = audience.current
-    if (at !== 1 || narrow || introPlayed.current || !left || !right) return
+    if (DECK || at !== 1 || narrow || introPlayed.current || !left || !right) return
     introPlayed.current = true
     if (prefersReducedMotion()) return
     const box = left.getBoundingClientRect()
@@ -138,12 +176,12 @@ function Brands() {
             </a>
             {/* the same export as the corner button on the later sections */}
             <div className="mt-[22px]">
-              <a ref={firstExport} className="export-inline" href={PDF} download>
-                Export PDF
+              <a ref={firstExport} className="export-inline" href={PDF} download onClick={exportPdf} aria-busy={exporting}>
+                {exporting ? 'Exporting…' : 'Export PDF'}
               </a>
             </div>
           </div>
-          <ReelCarousel />
+          {!DECK && <ReelCarousel />}
         </section>
 
         {/* 2. Account analytics: the Instagram stats and graph on the left, audience insights on the right */}
@@ -152,7 +190,7 @@ function Brands() {
             <h2 className="relative -top-[32px] mb-[28px] w-fit font-serif max-[900px]:top-0 text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[18px] max-[900px]:text-center">
               Account Analytics
             </h2>
-            <AccountAnalytics shown={at === 1} />
+            <AccountAnalytics shown={DECK || at === 1} printing={DECK} />
           </div>
           {!narrow && (
             <div ref={audience} className="flex min-w-0 justify-end">
@@ -186,8 +224,8 @@ function Brands() {
               </div>
               <BrandRates selected={tier} onSelect={setTier} />
             </div>
-            <div className="mt-[64px] max-[900px]:mt-[40px]">
-              <ReelEstimate selected={tier} onSelect={setTier} />
+            <div className="deck-estimate mt-[64px] max-[900px]:mt-[40px]">
+              <ReelEstimate selected={tier} onSelect={setTier} initialViews={DECK ? (params.get('views') ?? undefined) : undefined} />
               <p className="rates-contact">
                 For any questions, reach out <a href="mailto:queniferlung@gmail.com">queniferlung@gmail.com</a>
               </p>
@@ -201,10 +239,12 @@ function Brands() {
         className={`export-btn ${at >= 1 ? 'is-on' : ''}`}
         href={PDF}
         download
+        onClick={exportPdf}
+        aria-busy={exporting}
         tabIndex={at >= 1 ? 0 : -1}
         aria-hidden={at < 1}
       >
-        Export PDF
+        {exporting ? 'Exporting…' : 'Export PDF'}
       </a>
       <div aria-hidden className="swap-dot">
         <span style={{ transform: `translateY(${(at / (SECTIONS - 1)) * 62}px)` }} />
