@@ -65,17 +65,28 @@ function Brands() {
   // The rate card chosen in Brand Rates; the Reel estimate below follows it
   const [tier, setTier] = useState<Tier['id']>('partnership')
 
-  // Export: lay out section 2 onwards for print (every tab, final numbers), open the print dialog
-  // (where "Save as PDF" makes the file), then put the page back
+  // Export: lay out section 2 onwards for the file (every tab, final numbers), build a landscape PDF
+  // of them and download it, then put the page back. If that fails, the print dialog opens instead.
   const [printing, setPrinting] = useState(false)
   useEffect(() => {
     if (!printing) return
-    const done = () => setPrinting(false)
-    window.addEventListener('afterprint', done)
-    const timer = window.setTimeout(() => window.print(), 50) // once the print layout has rendered
+    let cancelled = false
+    const run = async () => {
+      await document.fonts?.ready
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))) // the export layout has rendered
+      const sections = [...document.querySelectorAll<HTMLElement>('main > .swap-section')].slice(1)
+      try {
+        const { exportPdf } = await import('./exportPdf')
+        await exportPdf(sections, 'queniferlung-brand-rates.pdf')
+      } catch (err) {
+        console.error('PDF export failed, opening the print dialog instead', err)
+        if (!cancelled) window.print()
+      }
+      if (!cancelled) setPrinting(false)
+    }
+    run()
     return () => {
-      window.clearTimeout(timer)
-      window.removeEventListener('afterprint', done)
+      cancelled = true
     }
   }, [printing])
 
@@ -149,8 +160,8 @@ function Brands() {
             </a>
             {/* the same export as the corner button on the later sections */}
             <div className="mt-[22px]">
-              <button ref={firstExport} type="button" className="export-inline" onClick={() => setPrinting(true)}>
-                Export PDF
+              <button ref={firstExport} type="button" className="export-inline" onClick={() => setPrinting(true)} disabled={printing}>
+                {printing ? 'Exporting…' : 'Export PDF'}
               </button>
             </div>
           </div>
@@ -210,10 +221,11 @@ function Brands() {
         type="button"
         className={`export-btn ${at >= 1 ? 'is-on' : ''}`}
         onClick={() => setPrinting(true)}
+        disabled={printing}
         tabIndex={at >= 1 ? 0 : -1}
         aria-hidden={at < 1}
       >
-        Export PDF
+        {printing ? 'Exporting…' : 'Export PDF'}
       </button>
       <div aria-hidden className="swap-dot">
         <span style={{ transform: `translateY(${(at / (SECTIONS - 1)) * 62}px)` }} />

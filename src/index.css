@@ -554,3 +554,8 @@ html.section-swap body { touch-action: pinch-zoom; }
 .rates-contact a { color: #111; text-underline-offset: 3px; }
 .rates-contact a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 900px) { .rates-contact { margin-top: 32px; font-size: 13px; } }
+/* While the PDF is being made: every audience tab is shown under its own title, the tab buttons hidden */
+main.is-printing .aud-print-title { display: block; margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+main.is-printing .aud-panel + .aud-panel { margin-top: 18px; }
+main.is-printing .aud-panel { min-height: 0; }
+.export-btn:disabled, .export-inline:disabled { cursor: progress; opacity: 0.6; }
