@@ -65,8 +65,8 @@ function Brands() {
   // The rate card chosen in Brand Rates; the Reel estimate below follows it
   const [tier, setTier] = useState<Tier['id']>('partnership')
 
-  // Export: lay out section 2 onwards for the file (every tab, final numbers), build a landscape PDF
-  // of them and download it, then put the page back. If that fails, the print dialog opens instead.
+  // Export: a PDF of section 2 onwards, each page a screenshot of that screen (numbers at their final
+  // values), downloaded; then the page is put back. If that fails, the print dialog opens instead.
   const [printing, setPrinting] = useState(false)
   useEffect(() => {
     if (!printing) return
@@ -74,10 +74,10 @@ function Brands() {
     const run = async () => {
       await document.fonts?.ready
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))) // the export layout has rendered
-      const pages = [...document.querySelectorAll<HTMLElement>('main [data-pdf-page]')]
+      const screens = [...document.querySelectorAll<HTMLElement>('main [data-pdf-screen]')]
       try {
         const { exportPdf } = await import('./exportPdf')
-        await exportPdf(pages, 'queniferlung-brand-rates.pdf')
+        await exportPdf(screens, 'queniferlung-brand-rates.pdf')
       } catch (err) {
         console.error('PDF export failed, opening the print dialog instead', err)
         if (!cancelled) window.print()
@@ -169,7 +169,7 @@ function Brands() {
         </section>
 
         {/* 2. Account analytics: the Instagram stats and graph on the left, audience insights on the right */}
-        <section data-pdf-page className={section(at === 1)} aria-hidden={at !== 1} inert={at !== 1}>
+        <section data-pdf-screen className={section(at === 1)} aria-hidden={at !== 1} inert={at !== 1}>
           <div ref={analytics} className="relative z-10 min-w-0">
             <h2 className="relative -top-[32px] mb-[28px] w-fit font-serif max-[900px]:top-0 text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black max-[900px]:mb-[18px] max-[900px]:text-center">
               Account Analytics
@@ -178,14 +178,14 @@ function Brands() {
           </div>
           {!narrow && (
             <div ref={audience} className="flex min-w-0 justify-end">
-              <Audience printAll={printing} />
+              <Audience />
             </div>
           )}
         </section>
 
         {/* Phones only: the audience insights get their own section */}
         {narrow && (
-          <section data-pdf-page className={section(at === 2)} aria-hidden={at !== 2} inert={at !== 2}>
+          <section data-pdf-screen className={section(at === 2)} aria-hidden={at !== 2} inert={at !== 2}>
             <Audience />
           </section>
         )}
@@ -195,13 +195,13 @@ function Brands() {
           screen, so this section scrolls inside itself (useSectionSwap leaves its scrolling alone).
         */}
         <section
+          data-pdf-screen
           className={`${section(at === SECTIONS - 1)} is-scroll`}
           aria-hidden={at !== SECTIONS - 1}
           inert={at !== SECTIONS - 1}
         >
           <div className="col-span-full mx-auto w-full max-w-[1180px] min-w-0">
-            {/* the PDF gives the rates and the estimate a page each (data-pdf-page) */}
-            <div data-pdf-page>
+            <div>
               <div className="mb-[28px] flex items-end justify-between gap-4 max-[900px]:mb-[20px]">
                 <h2 className="font-serif text-[clamp(2.4rem,4.2vw,4.5rem)] leading-none font-normal tracking-[-0.015em] text-black">
                   Brand Rates
@@ -209,7 +209,7 @@ function Brands() {
               </div>
               <BrandRates selected={tier} onSelect={setTier} />
             </div>
-            <div data-pdf-page className="mt-[64px] max-[900px]:mt-[40px]">
+            <div className="mt-[64px] max-[900px]:mt-[40px]">
               <ReelEstimate selected={tier} onSelect={setTier} />
               <p className="rates-contact">
                 For any questions, reach out <a href="mailto:queniferlung@gmail.com">queniferlung@gmail.com</a>
