@@ -32,6 +32,11 @@ const useNarrow = () =>
   )
 
 /** Classes for one full-screen section: only the current one is visible and clickable. */
+/** Safari, on a Mac or iOS (not Chrome, Firefox, Edge or Opera, which also say "Safari") */
+const isSafari = () => /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|OPR|OPT\//.test(navigator.userAgent)
+/** iPhone or iPad (iPadOS reports itself as a Mac, but with a touch screen) */
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+
 const section = (on: boolean) =>
   `swap-section grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-8 px-[6vw] max-[900px]:grid-cols-1 max-[900px]:content-center max-[900px]:gap-10 max-[900px]:py-16 ${
     on ? 'is-on' : ''
@@ -82,9 +87,27 @@ function Brands() {
    */
   const PDF = '/brands/queniferlung-brand-partnerships.pdf'
   const [exporting, setExporting] = useState(false)
+  const [chromeNote, setChromeNote] = useState(false)
   const exportPdf = async (e: React.MouseEvent) => {
     e.preventDefault()
     if (exporting) return
+    /*
+     * Safari: the export is only tested in Chrome, so send the visitor there instead. iPhone and
+     * iPad can open Chrome from a link (googlechromes://); a Mac can't, so copy the page's link and
+     * say to open it in Chrome. The same happens on iOS if Chrome isn't installed.
+     */
+    if (isSafari()) {
+      const askForChrome = () => {
+        navigator.clipboard?.writeText(window.location.href).catch(() => {})
+        setChromeNote(true)
+        window.setTimeout(() => setChromeNote(false), 4000)
+      }
+      if (isIOS()) {
+        window.location.href = window.location.href.replace(/^https?:/, 'googlechromes:')
+        window.setTimeout(() => !document.hidden && askForChrome(), 1500)
+      } else askForChrome()
+      return
+    }
     setExporting(true)
     try {
       const views = document.querySelector<HTMLInputElement>('#est-views')?.value ?? ''
@@ -177,7 +200,7 @@ function Brands() {
             {/* the same export as the corner button on the later sections */}
             <div className="mt-[22px]">
               <a ref={firstExport} className="export-inline" href={PDF} download onClick={exportPdf} aria-busy={exporting}>
-                {exporting ? 'Exporting…' : 'Export PDF'}
+                {chromeNote ? 'Link copied – open in Chrome' : exporting ? 'Exporting…' : 'Export PDF'}
               </a>
             </div>
           </div>
@@ -244,7 +267,7 @@ function Brands() {
         tabIndex={at >= 1 ? 0 : -1}
         aria-hidden={at < 1}
       >
-        {exporting ? 'Exporting…' : 'Export PDF'}
+        {chromeNote ? 'Link copied – open in Chrome' : exporting ? 'Exporting…' : 'Export PDF'}
       </a>
       <div aria-hidden className="swap-dot">
         <span style={{ transform: `translateY(${(at / (SECTIONS - 1)) * 62}px)` }} />
