@@ -68,3 +68,4 @@ body .slide.post-slide.pair-slide:has(.post-pair) { width: calc(100% - 2 * clamp
 .post-body ul { margin: 0 0 1em; padding-left: 1.3em; }
 .post-copy[data-platform="LinkedIn"] .post-body .mention { color: #0a66c2; font-weight: 600; }
 .post-shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #dce2eb; background: white; }
+.side-scroll .side-link { color: #1d9bf0; word-break: break-all; }
