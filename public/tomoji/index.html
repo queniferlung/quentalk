@@ -101,15 +101,50 @@
 
     <section class="slide deck-panel editorial-slide" id="skills" aria-labelledby="skills-title">
       <div class="panel-content">
-        <p class="eyebrow">02 · How I work</p>
-        <h2 id="skills-title">Skills I built <br>for <em>this case</em></h2>
-        <p class="panel-lead">Claude Code skills that turn a transcript into posts in each founder’s voice, checked against their real posts. Each has a version for Elijah and for Mike.</p>
-        <ol class="handoff-list">
-          <li><strong>/ideas</strong><span>Reads the interview and pulls up to five post ideas, each split into the generic take and the founder’s unique opinion, with a direct quote.</span></li>
-          <li><strong>/x_format and /linkedin_format</strong><span>Shapes the post like the founder’s real posts of the same kind and length, shown side by side with one of them.</span></li>
-          <li><strong>/words</strong><span>Swaps my wording for theirs, with a table of how often they use each word on X, in replies, on LinkedIn and on calls.</span></li>
-          <li><strong>/images</strong><span>Finds two or three photos from the founder’s folder to go with the post, never repeating one.</span></li>
-        </ol>
+        <h2 id="skills-title" class="one-line-title">Claude Skills + Grokbot</h2>
+        <div class="panel-lead rich-text">
+          <p>I don’t think content can be fully automated (yet). The taste element is particularly hard to capture.</p>
+          <p>The goal is to automate the repetitive parts of ghostwriting so we can spend more time on the creative decisions that actually require taste.</p>
+          <p>I can also target parts of a post instead of repeatedly prompting the model to rewrite the entire thing.</p>
+          <p>But I’ve built these skills as guiding tools to make the prompting process less repetitive + improve AI memory. I also want to walk you guys through my criteria for identifying common patterns in quality posts and understanding the nuances of someone’s personal brand.</p>
+          <p><strong>Folder</strong></p>
+          <div class="image-slot">Folder screenshot</div>
+          <p>Data:</p>
+          <p>Every morning at 9AM, the Grokbot scrapes Elijah’s account for new tweets and updates it. It starts from Dec 2025 - now</p>
+          <p>It organizes in this format</p>
+          <pre>=== POST ===
+date: 2026-01-12
+category: industry
+kind: question
+type: standalone
+topic: pdf, ai videos, tools
+media: none
+url: https://x.com/elijahmuraoka_/status/2010901755819933716
+
+text:
+Anyone know a good product that turns PDFs into educational AI videos?
+=== END ===</pre>
+          <p>Linkedin scraper only does once a week since you guys are less active</p>
+          <p><strong>Skills</strong></p>
+          <p><strong>1.</strong> <code>/elijah_ideas</code> <strong>&amp;</strong> <code>/mike_ideas</code></p>
+          <p>Turns interview transcripts into potential content angles, broken down into three elements:</p>
+          <ul><li>Self-expression: What does he want to say?</li><li>Value-add: What does the viewer get out of it?</li><li>Promote: What does this implicitly or explicitly communicate about him or Tomoji?</li></ul>
+          <p>The skill also distinguishes between generic takes and unique opinions.</p>
+          <ul><li>Generic take: How most people in the space would communicate the same point, so we know what to avoid.</li><li>Unique opinion: His own angle, supported by a direct quote from the transcript. It should never be made up or attributed to him when someone else on the call said it.</li><li>No unique angle: If he shares an opinion that most people in the space already have, the skill flags it and moves the idea to the bottom.</li></ul>
+          <p><strong>2.</strong> <code>/elijah_words</code> <strong>&amp;</strong> <code>/mike_words</code></p>
+          <p>Replaces the wording in my writing prompts with words and phrases that Elijah or Mike frequently use.</p>
+          <p>It also generates a side by side chart showing the original wording in my prompt, your preferred vocabulary, and the relative frequency of those words in your existing content.</p>
+          <p>For example, I might naturally say “client,” whereas Elijah might say “customer.” Two people can communicate the exact same idea but have completely different preferences in how they word things.</p>
+          <p>What the chart looks like when prompted:</p>
+          <table><thead><tr><th>Original prompt</th><th>Preferred wording</th></tr></thead><tbody><tr><td>Client</td><td>Customer</td></tr><tr><td>Artificial intelligence</td><td>AI</td></tr><tr><td>At the moment</td><td>rn</td></tr><tr><td>Low-quality content</td><td>Slop</td></tr></tbody></table>
+          <p><strong>3.</strong> <code>/elijah_x_format</code> <strong>&amp;</strong> <code>/elijah_linkedin_format</code></p>
+          <p>Matches Elijah’s writing structure based on the platform we’re writing for.</p>
+          <p>This accounts for sentence structure, average line length, paragraph spacing, storytelling flow, and how he typically opens and closes his posts.</p>
+          <p>The same skills exist for Mike.</p>
+          <p>Structure is a little trickier to replicate than vocabulary because it varies depending on the topic and type of post. It helps when Elijah or Mike has previously written about a similar topic or used a similar storytelling format, because we have a more relevant reference to work with.</p>
+          <p><strong>How I used the skills together</strong></p>
+          <div class="flow"><p><strong>Interview transcript</strong><br>Raw experiences and opinions</p><p class="arrow">↓</p><p><strong>/ideas</strong><br>Self-expression + Value-add + Promote</p><p class="arrow">↓</p><p><strong>Human judgment</strong><br>Select the angle, develop the narrative, write the initial prompt</p><p class="arrow">↓</p><p><strong>/words</strong><br>Match vocabulary and wording</p><p class="arrow">↓</p><p><strong>/x_format</strong><br>X writing structure</p><p class="or">or</p><p><strong>/linkedin_format</strong><br>LinkedIn writing structure</p><p class="arrow">↓</p><p><strong>Human review &amp; refinement</strong><br>Can use /words again</p><p class="arrow">↓</p><p><strong>Final draft</strong></p></div>
+        </div>
       </div>
     </section>
 

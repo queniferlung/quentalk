@@ -30,3 +30,13 @@
 
 .editorial-slide h2.one-line-title { font-size: clamp(2rem, 3.4vw, 3.6rem); line-height: 1.05; white-space: nowrap; margin-bottom: 28px; }
 @media (max-width: 750px) { .editorial-slide h2.one-line-title { white-space: normal; } }
+
+.rich-text code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background: rgba(230, 239, 255, .7); padding: .1em .35em; border-radius: 6px; }
+.rich-text pre { font-family: ui-monospace, Menlo, monospace; font-size: .8em; line-height: 1.5; background: rgba(230, 239, 255, .55); border: 1px solid #d9e3f5; border-radius: 12px; padding: 16px 18px; margin: 0 0 .8em; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+.rich-text table { border-collapse: collapse; margin: 0 0 .8em; }
+.rich-text th, .rich-text td { border: 1px solid #d9e3f5; padding: .45em .9em; text-align: left; }
+.rich-text th { font-weight: 600; background: rgba(230, 239, 255, .55); }
+.rich-text .image-slot { aspect-ratio: 16 / 9; margin: 0 0 .8em; border: 2px dashed #c7d5ee; border-radius: 16px; display: grid; place-items: center; color: #8a96ab; background: rgba(230, 239, 255, .35); }
+.rich-text .flow { text-align: center; }
+.rich-text .flow p { margin: 0 0 .5em; }
+.rich-text .flow .arrow, .rich-text .flow .or { margin: 0 0 .5em; color: #8a96ab; }
