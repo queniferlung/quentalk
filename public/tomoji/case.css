@@ -27,3 +27,6 @@
 .rich-text li + li { margin-top: .25em; }
 .rich-text p:has(> strong:only-child) { margin-top: 1.4em; }
 .rich-text p:first-child { margin-top: 0; }
+
+.editorial-slide h2.one-line-title { font-size: clamp(2rem, 3.4vw, 3.6rem); line-height: 1.05; white-space: nowrap; margin-bottom: 28px; }
+@media (max-width: 750px) { .editorial-slide h2.one-line-title { white-space: normal; } }
