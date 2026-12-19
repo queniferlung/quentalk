@@ -65,3 +65,5 @@ body .post-slide .post-copy.side-box { position: relative; padding: 0; overflow:
 
 body .slide.post-slide.pair-slide:has(.post-pair) { width: calc(100% - 2 * clamp(24px, 4vw, 64px)); max-width: none; margin-left: clamp(24px, 4vw, 64px); margin-right: auto; }
 .post-body .mention { color: #1d9bf0; }
+.post-body ul { margin: 0 0 1em; padding-left: 1.3em; }
+.post-copy[data-platform="LinkedIn"] .post-body .mention { color: #0a66c2; font-weight: 600; }
