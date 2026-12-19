@@ -47,3 +47,4 @@ body .slide.post-slide.pair-slide { width: min(calc(100% - 32px), 1180px); max-w
 @media (max-width: 750px) { .post-pair { grid-template-columns: minmax(0, 1fr); } }
 .author-text { display: flex; flex-direction: column; line-height: 1.25; }
 .author-role { font: 400 12px Geist, sans-serif; color: #737373; }
+.editorial-slide h2.one-line-title { font-weight: 700; font-synthesis: weight; }
