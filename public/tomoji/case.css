@@ -42,8 +42,8 @@
 .rich-text .flow .arrow, .rich-text .flow .or { margin: 0 0 .5em; color: #8a96ab; }
 .rich-text .rich-image { display: block; width: 100%; max-width: 336px; height: auto; margin: 0 0 .8em; border-radius: 12px; }
 
-body .slide.post-slide.pair-slide { width: min(calc(100% - 2 * clamp(24px, 4vw, 64px)), 1180px); max-width: none; margin-left: clamp(24px, 4vw, 64px); margin-right: auto; }
-.post-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+body .slide.post-slide.pair-slide { width: calc(100% - 2 * clamp(24px, 4vw, 64px)); max-width: none; margin-left: clamp(24px, 4vw, 64px); margin-right: auto; }
+.post-pair { display: grid; grid-template-columns: min(578px, 48%) minmax(0, 1fr); gap: 24px; align-items: stretch; }
 @media (max-width: 750px) { .post-pair { grid-template-columns: minmax(0, 1fr); } }
 .author-text { display: flex; flex-direction: column; line-height: 1.25; }
 .author-role { font: 400 12px Geist, sans-serif; color: #737373; }
