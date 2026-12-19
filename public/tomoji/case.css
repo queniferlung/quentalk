@@ -64,3 +64,4 @@ body .post-slide .post-copy.side-box { position: relative; padding: 0; overflow:
 .side-scroll > p:first-child { margin-top: 0 !important; }
 
 body .slide.post-slide.pair-slide:has(.post-pair) { width: calc(100% - 2 * clamp(24px, 4vw, 64px)); max-width: none; margin-left: clamp(24px, 4vw, 64px); margin-right: auto; }
+.post-body .mention { color: #1d9bf0; }
