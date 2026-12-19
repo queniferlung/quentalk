@@ -40,3 +40,4 @@
 .rich-text .flow { text-align: center; }
 .rich-text .flow p { margin: 0 0 .5em; }
 .rich-text .flow .arrow, .rich-text .flow .or { margin: 0 0 .5em; color: #8a96ab; }
+.rich-text .rich-image { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 0 .8em; border-radius: 12px; }
