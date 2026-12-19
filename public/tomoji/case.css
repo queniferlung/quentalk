@@ -62,3 +62,5 @@ body .post-slide .post-copy.side-box { position: relative; padding: 0; overflow:
 .side-scroll code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; background: rgba(230, 239, 255, .7); padding: .1em .35em; border-radius: 6px; }
 @media (max-width: 750px) { .side-scroll { position: static; max-height: 70vh; } }
 .side-scroll > p:first-child { margin-top: 0 !important; }
+
+body .slide.post-slide.pair-slide:has(.post-pair) { width: calc(100% - 2 * clamp(24px, 4vw, 64px)); max-width: none; margin-left: clamp(24px, 4vw, 64px); margin-right: auto; }
