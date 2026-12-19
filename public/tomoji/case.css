@@ -19,3 +19,11 @@
 .download-list a:hover { border-color: #8fb0ea; }
 .download-list a span { color: #737373; font-size: .9rem; }
 .download-list a.pending { pointer-events: none; opacity: .6; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rich-text { max-width: 62ch; margin-top: 0; }
+.rich-text p, .rich-text ul { margin: 0 0 .8em; }
+.rich-text ul { padding-left: 1.3em; }
+.rich-text li + li { margin-top: .25em; }
+.rich-text p:has(> strong:only-child) { margin-top: 1.4em; }
+.rich-text p:first-child { margin-top: 0; }
