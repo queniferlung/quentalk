@@ -48,3 +48,6 @@ body .slide.post-slide.pair-slide { width: calc(100% - 2 * clamp(24px, 4vw, 64px
 .author-text { display: flex; flex-direction: column; line-height: 1.25; }
 .author-role { font: 400 12px Geist, sans-serif; color: #737373; }
 .editorial-slide h2.one-line-title { font-weight: 700; font-synthesis: weight; }
+
+.post-body p { margin: 0 0 1em; }
+.post-image { display: block; width: 100%; height: auto; border-radius: 12px; margin-top: 4px; }
