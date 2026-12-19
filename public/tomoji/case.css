@@ -70,3 +70,4 @@ body .slide.post-slide.pair-slide:has(.post-pair) { width: calc(100% - 2 * clamp
 .post-shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #dce2eb; background: white; }
 .side-scroll .side-link { color: #1d9bf0; word-break: break-all; }
 #downloads h2.small-title { font-size: clamp(2rem,3.4vw,3.6rem); line-height: 1.05; }
+.author-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; }
